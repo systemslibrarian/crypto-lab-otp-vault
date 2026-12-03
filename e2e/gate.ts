@@ -501,7 +501,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // successful run ever paints.
   await ttp.locator('.danger-toggle input').uncheck();
   await expect(ttp.locator('.danger-toggle--armed')).toHaveCount(0);
-  await expect(ttp.locator('.ttp-output .status--calm')).toContainText('genuine noise');
+  await expect(ttp.locator('.ttp-output .status--calm')).toContainText('printable-looking result can still occur by chance');
   await scanAt('panel 3: key reuse disarmed, attack fails');
 
   await ttp.locator('.danger-toggle input').check();

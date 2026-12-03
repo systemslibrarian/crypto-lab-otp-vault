@@ -23,6 +23,15 @@ describe("panels mount without throwing", () => {
     expect(panel.querySelector(".status--calm")?.textContent).toMatch(/byte-exact/i);
   });
 
+  it("OTP panel preserves an intentional leading U+FEFF in the recovered text", () => {
+    const panel = otpPanel();
+    const input = panel.querySelector<HTMLTextAreaElement>("#otp-msg")!;
+    input.value = "\ufeffé😀 ";
+    input.dispatchEvent(new Event("input"));
+    expect(panel.querySelector(".panel-output .note")?.textContent).toBe(input.value);
+    expect(panel.querySelector(".status--calm")?.textContent).toContain("10 bytes recovered");
+  });
+
   it("Perfect-secrecy panel derives a valid key for the default target", () => {
     const panel = perfectSecrecyPanel();
     document.body.append(panel);

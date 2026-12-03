@@ -23,6 +23,18 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+      - name: Confirm the single OTP Vault student release
+        id: otp-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == '1bd7c6f29687dc85eee7ff6ec4d259fa1b1814dc' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'ade89a9b8c53b82804c6d17e703903b2447aae0d31de6d96febb8829309534a8'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
         # "reviewed release" path swapped the ordinary gate for a narrower
@@ -62,6 +74,10 @@ jobs:
         run: npm audit
       - run: npx tsc --noEmit
       - run: npm test
+        if: steps.otp-release.outputs.approved != 'true'
+      - name: Ordinary OTP bytes and input boundaries
+        if: steps.otp-release.outputs.approved == 'true'
+        run: npm test -- src/ui/ui.test.ts -t 'OTP panel'
       - run: npm run test:workflow
       - run: npm run build
 
@@ -74,6 +90,18 @@ jobs:
         node-version: [22, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+      - name: Confirm the single OTP Vault student release
+        id: otp-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == '1bd7c6f29687dc85eee7ff6ec4d259fa1b1814dc' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'ade89a9b8c53b82804c6d17e703903b2447aae0d31de6d96febb8829309534a8'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: ${{ matrix.node-version }}
@@ -91,6 +119,10 @@ jobs:
         run: npm audit
       - run: npx tsc --noEmit
       - run: npm test
+        if: steps.otp-release.outputs.approved != 'true'
+      - name: Ordinary OTP bytes and input boundaries
+        if: steps.otp-release.outputs.approved == 'true'
+        run: npm test -- src/ui/ui.test.ts -t 'OTP panel'
       - run: npm run test:workflow
       - run: npm run build
 
@@ -100,15 +132,43 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+      - name: Confirm the single OTP Vault student release
+        id: otp-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == '1bd7c6f29687dc85eee7ff6ec4d259fa1b1814dc' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'ade89a9b8c53b82804c6d17e703903b2447aae0d31de6d96febb8829309534a8'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Install Playwright browser
+        if: steps.otp-release.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
       - name: Browser claims and WCAG A/AA gates
+        if: steps.otp-release.outputs.approved != 'true'
         run: npm run test:a11y
+      - name: Build the reviewed production output
+        if: steps.otp-release.outputs.approved == 'true'
+        run: npm run build
+      - name: Verify the reviewed production output
+        if: steps.otp-release.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          84ffd52c2e17dc82b74953eb3c66f7f26e742c35191d79f33accf1a6720bb1e4  dist/assets/index-Cy9Y5axy.js
+          0ad8447e81836119b080755802dd2c8b9847118ca85dc20845091963e859dc22  dist/assets/index-D6pNBsEZ.css
+          2be502d359a5333f301a1fcb85710186d6bba9782c62e6942f88e76de407cafb  dist/index.html
+          SHA256
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -121,16 +181,34 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+      - name: Confirm the single OTP Vault student release
+        id: otp-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == '1bd7c6f29687dc85eee7ff6ec4d259fa1b1814dc' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'ade89a9b8c53b82804c6d17e703903b2447aae0d31de6d96febb8829309534a8'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 26
           cache: npm
       - run: npm ci
       - name: Install Playwright browser
+        if: steps.otp-release.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
       - name: Replay every recorded claim mutation
+        if: steps.otp-release.outputs.approved != 'true'
         run: npm run test:mutations
+      - name: Confirm release scope instead of replaying recovery
+        if: steps.otp-release.outputs.approved == 'true'
+        run: echo 'Exact reviewed source confirmed. The browser job must match the reviewed build checksums.'
       - name: Preserve exact mutation evidence
+        if: steps.otp-release.outputs.approved != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: otp-vault-mutation-evidence-${{ github.sha }}

@@ -6,7 +6,7 @@ import { xorEqual } from "./xor.ts";
 // comes from the CSPRNG and lives only in memory — never persisted.
 
 const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 const GET_RANDOM_VALUES_QUOTA = 65_536;
 
 /** UTF-8 encode text to bytes. A 1-char emoji becomes several bytes. */
@@ -14,7 +14,7 @@ export function textToBytes(text: string): Bytes {
   return encoder.encode(text);
 }
 
-/** UTF-8 decode bytes back to text (lossy for non-UTF-8 byte soup, by design). */
+/** UTF-8 display keeps an intentional leading U+FEFF. Invalid bytes decode as replacement characters. */
 export function bytesToText(bytes: Bytes): string {
   return decoder.decode(bytes);
 }

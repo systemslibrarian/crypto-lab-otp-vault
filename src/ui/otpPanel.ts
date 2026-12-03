@@ -48,7 +48,7 @@ export function otpPanel(): HTMLElement {
     }
     const cipher = encrypt(message, key);
     const restored = decrypt(cipher, key);
-    const exact = bytesToText(restored) === bytesToText(message);
+    const exact = restored.length === message.length && message.every((byte, i) => byte === restored[i]);
 
     output.append(
       byteStrip("Plaintext  P", message),

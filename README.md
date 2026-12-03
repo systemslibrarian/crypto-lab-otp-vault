@@ -4,7 +4,7 @@
 
 This is an interactive demonstration of the **one-time pad (OTP)** and the **two-time-pad
 (key-reuse) attack**. The one-time pad encrypts a message by XOR-ing its bytes with a
-truly random key the same length as the message, used exactly once; decryption is the same
+secret, uniformly sampled key independent of the message, the same byte length as the message, and used exactly once; decryption is the same
 XOR, since XOR is its own inverse. It solves the problem of confidentiality with the
 strongest possible guarantee — Shannon's *perfect secrecy*, meaning a ciphertext reveals
 nothing about its plaintext beyond length. The security model is symmetric (one shared
@@ -52,7 +52,8 @@ guessed word across `C1 ⊕ C2` and pin confirmed cribs — to peel two key-reus
 apart at once. Further panels recreate the same break from a reused stream-cipher nonce and
 let you import two ciphertexts (or load built-in challenges) and attack them yourself. All
 XOR is computed over real bytes in your browser; keys come from `crypto.getRandomValues` and
-are never stored or sent.
+are never stored or sent. Web Crypto provides cryptographically strong demonstration bytes.
+Perfect secrecy is the theorem for an ideal independent, uniform secret pad.
 
 In **Panel 2b, section D**, edit four positive message-prior weights and the
 observed two-bit ciphertext. A table compares the prior with three exact

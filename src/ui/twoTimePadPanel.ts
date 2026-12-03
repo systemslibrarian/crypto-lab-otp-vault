@@ -93,7 +93,7 @@ export function twoTimePadPanel(): HTMLElement {
       byteStrip(reuseKey ? "C2 = P2 ⊕ K  (same K!)" : "C2 = P2 ⊕ K₂  (different key)", c2, { cellClass: () => "cipher" }),
       reuseKey
         ? statusLine("⛔", "Same K both times ⇒ C1 ⊕ C2 = (P1 ⊕ K) ⊕ (P2 ⊕ K) = P1 ⊕ P2. The key is gone — only the two plaintexts XORed together remain.", "danger")
-        : statusLine("✓", "Different keys ⇒ C1 ⊕ C2 = P1 ⊕ P2 ⊕ K ⊕ K₂. The keys do NOT cancel, so the strip below is genuine noise and no crib reads as text.", "calm"),
+        : statusLine("✓", "Independent pads ⇒ C1 ⊕ C2 = P1 ⊕ P2 ⊕ K ⊕ K₂. The residual pad XOR removes the reuse correlation. A printable-looking result can still occur by chance.", "calm"),
       ...(p1.length !== p2.length
         ? [statusLine("ℹ", `Messages differ in length (${p1.length} vs ${p2.length} bytes). Only the overlapping prefix of ${strip.length} bytes is attackable; the ${Math.abs(p1.length - p2.length)}-byte tail of the longer ciphertext has nothing to cancel against and stays secret.`, "neutral")]
         : []),
