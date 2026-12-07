@@ -105,7 +105,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Top frame only: init scripts also run in the student runner's sandboxed
+  // iframes, where localStorage is unavailable and reading it throws.
+  await page.addInitScript((t) => { if (window.top === window) localStorage.setItem('theme', t); }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');

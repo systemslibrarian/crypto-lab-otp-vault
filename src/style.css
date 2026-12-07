@@ -940,3 +940,38 @@ button.btn--ghost:disabled {
 .wt-close::before { content: "\2715"; }
 
 .history-remove::before { content: "\2715"; }
+
+/* --- Student eavesdropper challenge (shared runner: crypto-lab-hidden-bit) ---
+   The runner reads --student-* tokens; map them onto this lab's palette. */
+#attack-challenge.student-workspace {
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--bg);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: #0b1220;
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-warning: var(--warn);
+  --student-warning-bg: var(--warn-bg);
+  --student-alarm: var(--danger);
+  --student-alarm-bg: var(--danger-bg);
+  --student-alarm-ink: var(--danger);
+  --student-ok: var(--calm);
+  --student-ok-bg: var(--calm-bg);
+  --student-ok-ink: var(--calm);
+  --student-mono: var(--mono);
+  margin: 2rem 0;
+  padding: clamp(.85rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+}
+#attack-challenge.student-workspace .student-reference-code code { padding: 0; background-color: transparent; }

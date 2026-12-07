@@ -6,6 +6,7 @@ import { twoTimePadPanel } from "./ui/twoTimePadPanel.ts";
 import { keystreamReusePanel } from "./ui/keystreamReusePanel.ts";
 import { importPanel } from "./ui/importPanel.ts";
 import { walkthrough } from "./ui/walkthrough.ts";
+import { mountEavChallenge } from "./student-challenge.ts";
 
 // Mount all content at #app. The standardization pass (Parts 0 + A–E) wraps this
 // with the shared header, theme toggle, README, and scripture footer.
@@ -75,3 +76,5 @@ app.append(
   importPanel(),
   grounding,
 );
+mountEavChallenge(app);
+app.append(grounding); // keep the source note last

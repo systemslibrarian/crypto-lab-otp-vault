@@ -449,7 +449,7 @@ test("panel 3: turning key reuse off stops the keys cancelling", async ({ page }
 
   await expect(strip(panel, "C2 = P2")).toHaveAttribute("aria-label", /different key/);
   await expect(panel.locator(".ttp-output .status--calm")).toContainText(
-    "The keys do NOT cancel",
+    "The residual pad XOR removes the reuse correlation",
   );
   await expect(panel.locator(".ttp-output .status--danger")).toHaveCount(0);
   await expect(panel.locator(".danger-toggle")).not.toHaveClass(/danger-toggle--armed/);

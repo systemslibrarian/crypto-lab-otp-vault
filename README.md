@@ -109,3 +109,19 @@ fault checks spanning Panel 2b, random-key quotas and imported-hex validation
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Attack Challenge
+
+Students write the eavesdropper themselves: a JavaScript program that picks two
+messages, receives the encryption of one of them, and guesses which. It runs in
+the shared Crypto Lab student runner (`crypto-lab-hidden-bit`, pinned at a
+reviewed commit) against three pads.
+
+- **A perfect pad.** Every program's success is exactly 1/2.
+- **A biased pad.** Each key bit is 1 with probability 1/4. Counting one-bits
+  wins with probability 1 − 6.95 × 10⁻¹⁰.
+- **A reused pad.** Two challenges under one key, which the program wins every
+  time.
+
+The game, the exact predictions and the checker's 12 tested mutations are in
+[docs/attack-challenge.md](docs/attack-challenge.md).

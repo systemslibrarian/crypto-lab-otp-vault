@@ -98,8 +98,9 @@ describe("two-time-pad crib-drag recovers BOTH plaintexts via the UI", () => {
     )!;
     pinBtn.click();
     expect(glyphs(panel, "Reconstructed P2", 4)).not.toBe("pack");
-    // The cancellation note flips to the calm "keys do NOT cancel" message.
-    expect(panel.querySelector(".status--calm")?.textContent).toMatch(/do NOT cancel/i);
+    // The cancellation note flips to the calm independent-pads message (copy
+    // revised in a85a3da; this assertion still expected the old wording).
+    expect(panel.querySelector(".status--calm")?.textContent).toMatch(/removes the reuse correlation/i);
   });
 
   it("typing a message longer than the initial key does not crash (key grows)", () => {
