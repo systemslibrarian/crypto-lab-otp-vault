@@ -17,7 +17,6 @@ export const NONTEXT_BASELINE: Record<
   string,
   { ratio: number; required: number; unverified: boolean }
 > = {
-  "control-boundary|a.cl-btn": { ratio: 2.13, required: 3.0, unverified: false },
   "control-boundary|button#import-pin.btn.btn--pin": { ratio: 2.73, required: 3.0, unverified: false },
   "control-boundary|button#ks-pin.btn.btn--pin": { ratio: 2.73, required: 3.0, unverified: false },
   "control-boundary|button#ttp-pin.btn.btn--pin": { ratio: 2.73, required: 3.0, unverified: false },

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "fresh-pad-bit-zero-over-24-bytes",
+    "mode": "fresh",
+    "bit_byte": 0,
+    "entropy": {
+      "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+    },
+    "queries": [
+      {
+        "m0": "101010101010101010101010101010101010101010101010",
+        "m1": "202020202020202020202020202020202020202020202020",
+        "ciphertext": "101112131415161718191a1b1c1d1e1f0001020304050607"
+      }
+    ],
+    "guess": 0,
+    "won": true
+  },
+  {
+    "name": "biased-pad-bit-one-over-24-bytes",
+    "mode": "biased",
+    "bit_byte": 1,
+    "entropy": {
+      "unit_hex": "3f40",
+      "repeat": 256
+    },
+    "queries": [
+      {
+        "m0": "000000000000000000000000000000000000000000000000",
+        "m1": "ffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ciphertext": "555555555555555555555555555555555555555555555555"
+      }
+    ],
+    "guess": 1,
+    "won": true
+  },
+  {
+    "name": "reused-pad-two-queries-over-32-bytes",
+    "mode": "reused",
+    "bit_byte": 1,
+    "entropy": {
+      "hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "queries": [
+      {
+        "m0": "4141414141414141414141414141414141414141414141414141414141414141",
+        "m1": "4141414141414141414141414141414141414141414141414141414141414141",
+        "ciphertext": "ebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebeb"
+      },
+      {
+        "m0": "4141414141414141414141414141414141414141414141414141414141414141",
+        "m1": "4242424242424242424242424242424242424242424242424242424242424242",
+        "ciphertext": "e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8"
+      }
+    ],
+    "guess": 1,
+    "won": true
+  }
+]

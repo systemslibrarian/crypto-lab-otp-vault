@@ -26,6 +26,10 @@ reveals the pad and pins down a second message. These are separate two-bit toy
 models with exact probabilities, not claims that a fresh uniform pad leaks the
 prior or that an unobserved first plaintext would reveal its key.
 
+The final **Challenge** lets students write the eavesdropper in Python, run it
+against ideal, biased and reused pads, and compare each measured result with an
+independently derived prediction.
+
 ## When to Use It
 
 - **Theoretical baseline / teaching.** The OTP is the reference point for what "perfect
@@ -67,6 +71,16 @@ This extends the conditional-probability treatment in [Boneh and Shoup,
 §2.1.2](https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf).
 The biased and reused pad cases are this lab's own examples.
 
+## Exhibits
+
+1. **Encrypt and decrypt.** XOR UTF-8 bytes with a same-length demonstration pad and verify exact recovery.
+2. **Perfect secrecy.** Derive the one pad that maps a fixed ciphertext to each same-length candidate plaintext.
+3. **Limits and priors.** Exhaust tiny key/message spaces and compare prior and posterior distributions exactly.
+4. **Two-time pad.** Reuse a pad, cancel it by XORing ciphertexts, and crib-drag both messages.
+5. **Keystream reuse.** Repeat the same structural failure with a stream-cipher stand-in.
+6. **Import workbench.** Parse and compare supplied ciphertext pairs without hiding invalid input.
+7. **Challenge.** Write `def adversary(oracle) -> int:` in Python and measure three eavesdropper games.
+
 ## What Can Go Wrong
 
 - Key reuse (the two-time pad): XOR of two ciphertexts equals XOR of the two plaintexts, and crib dragging then peels both messages apart — the perfect-secrecy guarantee is gone instantly.
@@ -92,10 +106,17 @@ npm install
 npm run dev
 ```
 
-Run `npm test` for the arithmetic checks, `npm run test:a11y` for the browser
-claims and accessibility gate, and `npm run test:mutations` for the nine concrete
-fault checks spanning Panel 2b, random-key quotas and imported-hex validation
-(from a clean committed baseline).
+### Build & Verify
+
+Run `npm test` for the arithmetic and source-data checks, `npm run test:python`
+for the native Python kit contract, `npm run test:a11y`
+for the production browser and accessibility gate, `npm run test:mutations`
+for the existing claim mutations, and `npm run test:student-mutations` for the
+Challenge game/scorer mutations (from a clean committed baseline).
+
+The rollout baseline is 85 unit tests, 5 native Python tests, 8 workflow-control
+tests, 42 production browser tests, 9 existing claim mutations, and 12 Challenge
+game/checker mutations. The production build is `tsc --noEmit && vite build`.
 
 ## Related Demos
 
@@ -110,12 +131,12 @@ fault checks spanning Panel 2b, random-key quotas and imported-hex validation
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
 
-## Attack Challenge
+## Challenge
 
-Students write the eavesdropper themselves: a JavaScript program that picks two
+Students write the eavesdropper themselves in Python: a program that picks two
 messages, receives the encryption of one of them, and guesses which. It runs in
-the shared Crypto Lab student runner (`crypto-lab-hidden-bit`, pinned at a
-reviewed commit) against three pads.
+the shared Crypto Lab student runner, pinned to release `2026.12.10.1` at commit
+`b70969fc88ded0ca8c983a9d1874f720072fbbd8`, against three pads.
 
 - **A perfect pad.** Every program's success is exactly 1/2.
 - **A biased pad.** Each key bit is 1 with probability 1/4. Counting one-bits
@@ -125,3 +146,15 @@ reviewed commit) against three pads.
 
 The game, the exact predictions and the checker's 12 tested mutations are in
 [docs/attack-challenge.md](docs/attack-challenge.md).
+
+The panel links a downloadable `python/` kit containing `oracle.py`,
+`run_game.py`, starters, worked solutions, deterministic browser/Python fixtures
+and native tests. The kit mirrors the browser's pad sampling, query limits,
+fatal-error behavior, success metric and Wilson interval.
+
+## Primary Sources
+
+- **Panels 1–2, limits, and the ideal-pad Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” *Bell System Technical Journal*, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
+- **Panel 1 integrity boundary.** Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” *Information Theoretic Security*, 2011, pp. 6–24. [doi:10.1007/978-3-642-20728-0_2](https://doi.org/10.1007/978-3-642-20728-0_2).
+- **Limits, two-time pad, and the reused-pad Challenge.** Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” *Cryptology ePrint Archive*, Report 2012/383, revised 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/383).
+- **Prior comparison and biased-pad Challenge scope.** Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” *Advances in Cryptology – CRYPTO 2015*, 2015, pp. 463–482. [doi:10.1007/978-3-662-48000-7_23](https://doi.org/10.1007/978-3-662-48000-7_23).

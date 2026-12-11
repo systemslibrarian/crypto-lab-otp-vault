@@ -1,4 +1,6 @@
 import { defineConfig } from "vitest/config";
+import pyodideAssets from "crypto-lab-hidden-bit/vite-pyodide";
+import pythonKit from "crypto-lab-hidden-bit/vite-python-kit";
 
 // Static site for GitHub Pages — served from the project subpath.
 //
@@ -9,6 +11,18 @@ import { defineConfig } from "vitest/config";
 // bundle — are unchanged.
 export default defineConfig({
   base: "/crypto-lab-otp-vault/",
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ fileName: "otp-vault-python-kit.zip", prefix: "otp-vault-python-kit" }),
+  ],
+  build: {
+    sourcemap: true,
+    rollupOptions: {
+      input: { index: "index.html" },
+    },
+  },
+  server: { port: 4262 },
+  preview: { port: 4262 },
   test: {
     globals: true,
     environment: "node",

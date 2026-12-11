@@ -1,61 +1,92 @@
-# Attack Challenge: tell which message was encrypted
+# Challenge: tell which message was encrypted
 
-Worksheet for instructors and students. The challenge is the **Attack Challenge**
-section at the end of the live page. It runs in the shared Crypto Lab student
-runner (`crypto-lab-hidden-bit`), pinned at a reviewed commit.
+Worksheet for instructors and students. The **Challenge** section at the end of
+the live lab runs student-written Python in the shared Crypto Lab runner,
+pinned to immutable release `2026.12.10.1`.
 
 ## The game
 
-PrivK^eav from Katz and Lindell, *Introduction to Modern Cryptography*, Def. 2.5.
+This lab adapts `PrivKᵉᵃᵛ` from Katz and Lindell, *Introduction to Modern
+Cryptography*, revised third edition, Definition 2.6.
 
-1. The challenger draws a fair bit b and a key.
-2. Your program sends two messages of equal length, { m0, m1 }.
-3. The challenger returns the encryption of m_b, and your program guesses b.
+1. The challenger draws a fair bit `b` and a pad.
+2. `adversary(oracle)` submits two byte strings of equal length, `m0` and `m1`.
+3. The oracle returns `m_b XOR pad`, and the adversary returns the integer `b`.
 
-Perfect secrecy is equivalent to every program winning with probability exactly
-1/2 (KL Lemma 2.6). The page reports the success rate, the signed advantage
-2p − 1, and a Wilson interval.
+Perfect secrecy is equivalent to every adversary winning with probability
+exactly 1/2 (Lemma 2.7). The page reports success, the signed normalized
+advantage `2p − 1`, and a Wilson interval from that run.
 
-| Exercise | Pad | Challenges per game |
-|---|---|---|
-| Perfect pad | uniform key, used once | 1 |
-| Biased pad | each key bit is 1 with probability 1/4, independently | 1 |
-| Reused pad | one uniform key for both challenges (the multiple-message setting) | 2 |
+| Exercise | Pad | Queries per game |
+|---|---|---:|
+| Perfect pad | uniform, independent and used once | 1 |
+| Biased pad | each pad bit is independently 1 with probability 1/4 | 1 |
+| Reused pad | one uniform pad for both queries | 2 |
 
-## Predictions, worked out before the code
+Each game samples a new hidden bit and new pad state. Messages contain 1–64
+bytes and must have the same length. Invalid input, an extra query, a Python
+exception, timeout, missing answer or return value other than the integer 0 or
+1 invalidates the batch instead of being counted as a loss.
 
-| Program | Pad | Predicted success | Advantage |
-|---|---|---|---|
-| any program at all | perfect | exactly 1/2 | 0 |
-| bit counting: 16 zero bytes vs 16 0xff bytes, threshold 64 | biased | 1 − 6.95 × 10⁻¹⁰ | ≈ 1 |
-| bit counting with 1-byte messages, threshold 4 | biased | 3807/4096 ≈ 0.9294 | 1759/2048 ≈ 0.8589 |
-| (a single bit) | biased | 3/4 | 1/2 |
-| two challenges (a, a) then (a, b) | reused | exactly 1 | 1 |
+## Python entry point
 
-All figures are exact binomial calculations. In the 16-byte case, an error
-needs 64 or more of the 128 key bits to be 1, against an expected 32.
+```python
+def adversary(oracle) -> int:
+    m0 = bytes([0])
+    m1 = bytes([1])
+    ciphertext = oracle.challenge({"m0": m0, "m1": m1})
+    # Replace this fixed answer with a test of ciphertext.
+    return 0
+```
 
-## How the checker is tested
+The helpers `hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, and
+`complement` are in scope. The browser runs Python in a dedicated Worker. An
+external deadline can terminate an infinite loop, and a later Run starts with
+a clean worker. Shared links encode source code only and never execute imported
+code automatically.
 
-`src/otp/eav-challenge.test.ts` checks:
+## Predictions derived before implementation
 
-- **Encryption.** The returned ciphertext is m_b ⊕ k for scripted keys and bits.
-- **The biased pad.** A key bit is 1 exactly when a draw falls below 64.
-- **The reused pad.** It really reuses one key.
-- **Game limits.** Each pad allows exactly as many challenges as the table says.
-  Unequal message lengths are rejected, because a length difference would reveal b.
-- **Failures.** Errors are fatal, and no answer is scored while a challenge is
-  outstanding.
-- **World equivalence.** Both worlds return identical representations and
-  identical exact error strings.
-- **Predictions.** The worked programs meet the predictions above on seeded games.
+| Program | Pad | Predicted success | Signed advantage |
+|---|---|---:|---:|
+| any program | perfect | exactly 1/2 | 0 |
+| count bits in 16 zero bytes versus 16 `ff` bytes, threshold 64 | biased | `1 − 6.948626 × 10⁻¹⁰` | approximately 1 |
+| count bits in one zero byte versus one `ff` byte, threshold 4 | biased | `3807/4096` | `1759/2048` |
+| one-bit version | biased | `3/4` | `1/2` |
+| query `(a,a)`, then `(a,b)`, and compare ciphertexts | reused | exactly 1 | 1 |
 
-`npm run test:student-mutations` applies 12 mutations to the challenger. Each
-breaks the success check, not the display, and each must be caught by its named
-owning assertion. The evidence is in
-`docs/evidence/student-challenge-mutations.json` and in each CI run's artifact.
+The biased-pad values are exact binomial calculations. In the 16-byte case an
+error requires at least 64 of 128 independent pad bits to be 1, against an
+expected 32. The reused-pad equality test is the two-query failure captured by
+Katz–Lindell Definition 3.18 and Proposition 3.19; this lab permits sequential
+queries rather than presenting the textbook list syntax.
+
+## Independent controls and checks
+
+`src/otp/eav-challenge.test.ts` checks the XOR equation, biased-bit threshold,
+pad reuse, query limits, fatal errors, equal observations in both worlds, and
+the independently derived predictions. `python/tests/test_kit.py` repeats the
+same contract natively. Browser and Python implementations independently
+reproduce `python/fixtures/vectors.json`.
+
+The acceptance suite also covers actual edits retiring a result, no-op events
+preserving it, deliberate reruns receiving fresh run identifiers, duplicate
+active submissions being ignored, runtime-load failure, Python exceptions,
+wrong return types, timeout and recovery, and oversized share code. Source
+mutations must change the production bundle and fail a named owning assertion
+before exact restoration.
 
 ## What a sample cannot show
 
-A batch against the perfect pad scatters around zero advantage. No batch, however
-large, proves perfect secrecy. The proof is Shannon's.
+A finite batch against the perfect pad scatters around zero advantage. No batch,
+however large, proves perfect secrecy. Shannon’s theorem supplies that result
+under its secret, independent, uniform, one-use and fixed-length assumptions.
+The biased-pad measurement concerns this one independent one-quarter-bit source;
+it is not a claim that every imperfect source behaves the same way.
+
+## Further reading
+
+- **Ideal one-use pad and fixed-length key-space bound.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” *Bell System Technical Journal*, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
+- **Secrecy does not supply integrity.** Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” *Information Theoretic Security*, 2011, pp. 6–24. [doi:10.1007/978-3-642-20728-0_2](https://doi.org/10.1007/978-3-642-20728-0_2).
+- **One-use and repeated-use definitions.** Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” *Cryptology ePrint Archive*, Report 2012/383, revised 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/383).
+- **Scope of imperfect randomness.** Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” *Advances in Cryptology – CRYPTO 2015*, 2015, pp. 463–482. [doi:10.1007/978-3-662-48000-7_23](https://doi.org/10.1007/978-3-662-48000-7_23).

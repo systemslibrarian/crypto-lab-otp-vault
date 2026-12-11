@@ -7,6 +7,7 @@ import { keystreamReusePanel } from "./ui/keystreamReusePanel.ts";
 import { importPanel } from "./ui/importPanel.ts";
 import { walkthrough } from "./ui/walkthrough.ts";
 import { mountEavChallenge } from "./student-challenge.ts";
+import { readingSectionMarkup } from "./reading.ts";
 
 // Mount all content at #app. The standardization pass (Parts 0 + A–E) wraps this
 // with the shared header, theme toggle, README, and scripture footer.
@@ -56,6 +57,10 @@ intro.innerHTML = `
   </ul>
 `;
 
+const challengeCallout = document.createElement("p");
+challengeCallout.className = "challenge-callout";
+challengeCallout.innerHTML = '<a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>';
+
 const grounding = document.createElement("p");
 grounding.className = "grounding";
 grounding.innerHTML =
@@ -64,8 +69,13 @@ grounding.innerHTML =
   "secrecy, and the classic two-time-pad / crib-dragging cryptanalysis. Everything runs " +
   "in your browser — keys come from <code>crypto.getRandomValues</code> and are never stored or sent.";
 
+const challenge = document.createElement("section");
+challenge.id = "challenge";
+challenge.setAttribute("aria-label", "Challenge");
+
 app.append(
   hero,
+  challengeCallout,
   intro,
   walkthrough(),
   otpPanel(),
@@ -75,6 +85,18 @@ app.append(
   keystreamReusePanel(),
   importPanel(),
   grounding,
+  challenge,
 );
 mountEavChallenge(app);
-app.append(grounding); // keep the source note last
+
+const reading = document.getElementById("lecture-reading");
+if (!reading) throw new Error("Missing Further reading section.");
+reading.innerHTML = readingSectionMarkup();
+
+const redirectLegacyChallengeHash = (): void => {
+  if (location.hash !== "#attack-challenge" && location.hash !== "#student-adversary") return;
+  history.replaceState(null, "", "#challenge");
+  challenge.scrollIntoView({ block: "start" });
+};
+redirectLegacyChallengeHash();
+window.addEventListener("hashchange", redirectLegacyChallengeHash);

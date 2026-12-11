@@ -5,6 +5,8 @@ dist
 /test-results/
 /playwright-report/
 /.pw-browsers/
+__pycache__/
+*.py[cod]
 
 # Review notes kept locally, not part of the shipped demo
 chat*.md

@@ -262,8 +262,9 @@ panel, the theme pin and the header.
 
 ## Sources
 
-- Katz, Lindell. *Introduction to Modern Cryptography*, 3rd ed., CRC Press, 2021 (ISBN
-  9780815354369) — Definitions 2.3 and 2.6, Lemmas 2.5 and 2.7, Example 2.8, Theorems 2.10–2.12,
+- Jonathan Katz and Yehuda Lindell. *Introduction to Modern Cryptography*, revised 3rd ed.,
+  CRC Press, 2025. doi:10.1201/9781003398134 — Definitions 2.3 and 2.6, Lemmas 2.5 and 2.7,
+  Example 2.8, Theorems 2.10–2.12,
   Exercises 2.14 and 2.15. Checked against the book's text.
 - C. E. Shannon. "Communication Theory of Secrecy Systems." *Bell System Technical Journal*
   28(4):656–715, October 1949. doi:10.1002/j.1538-7305.1949.tb00928.x (Crossref). The paper's

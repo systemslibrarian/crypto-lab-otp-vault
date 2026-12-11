@@ -575,4 +575,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(imp.locator('.workbench .truth-box .strip')).toHaveCount(0);
   await expect(imp.locator('.workbench .truth-toggle input')).not.toBeChecked();
   await scanAt('panel 5: hand-edited hex, ground truth withdrawn');
+
+  // ── Challenge: real Python result, retired state and oracle error ─────────
+  const worked = page.locator('#student-worked');
+  if ((await worked.getAttribute('open')) === null) await worked.locator('summary').click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-step').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
+  await scanAt('Challenge: worked Python result');
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    oracle.challenge(None)\n    return 0\n');
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'retired');
+  await scanAt('Challenge: retired result');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: oracle error');
 }

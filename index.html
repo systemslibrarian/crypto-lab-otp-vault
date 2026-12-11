@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      // Dark is the only theme. Pin it before first paint, and overwrite any
-      // 'light' a visitor stored back when the header carried a theme toggle.
+      // Dark remains the default. Honor an explicit saved light preference so
+      // both maintained token sets can be exercised without a first-paint flash.
       (function () {
+        var theme = 'dark';
         try {
-          localStorage.setItem('theme', 'dark');
+          if (localStorage.getItem('theme') === 'light') theme = 'light';
         } catch (e) {}
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,7 +53,7 @@
   .cl-btn{
     display:inline-flex;align-items:center;gap:.4rem;
     padding:.5rem .85rem;border-radius:10px;
-    border:1px solid color-mix(in srgb, var(--accent, #35d6bb) 38%, transparent);
+    border:1px solid #5e8b80;
     background:transparent;color:var(--cl-ink);cursor:pointer;
     font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.1em;
     text-transform:uppercase;text-decoration:none;transition:background .15s,border-color .15s,color .15s;
@@ -148,6 +149,7 @@
          snippet and not to hand-build one -- that tooling is gone, so waiting
          for it meant waiting forever. -->
     <main id="app"></main>
+    <section class="lecture-reading" id="lecture-reading" aria-labelledby="lecture-reading-title"></section>
     <footer class="scripture-footer">
       <p>Related demos:
         <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">crypto-lab-chacha20-stream</a> ·

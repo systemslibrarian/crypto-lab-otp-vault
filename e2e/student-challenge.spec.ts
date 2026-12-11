@@ -55,9 +55,9 @@ test.describe('eavesdropper challenge', () => {
     await boot(page, 'dark');
     await select(page, 'eav-fresh');
     for (const code of [
-      'async function attack(oracle) { try { await oracle.challenge({ m0: new Uint8Array(2), m1: new Uint8Array(3) }); } catch {} return 0; }',
-      'async function attack(oracle) { const m = { m0: new Uint8Array(1), m1: new Uint8Array(1) }; await oracle.challenge(m); try { await oracle.challenge(m); } catch {} return 0; }',
-      'async function attack(oracle) { await oracle.challenge({ m0: new Uint8Array(1), m1: new Uint8Array(1) }); return 2; }',
+      'def adversary(oracle) -> int:\n    try:\n        oracle.challenge({"m0": bytes(2), "m1": bytes(3)})\n    except Exception:\n        pass\n    return 0\n',
+      'def adversary(oracle) -> int:\n    m = {"m0": bytes(1), "m1": bytes(1)}\n    oracle.challenge(m)\n    try:\n        oracle.challenge(m)\n    except Exception:\n        pass\n    return 0\n',
+      'def adversary(oracle) -> int:\n    oracle.challenge({"m0": bytes(1), "m1": bytes(1)})\n    return 2\n',
     ]) {
       await page.locator('#student-code').fill(code);
       await page.locator('#student-run').click();
@@ -72,7 +72,7 @@ test.describe('eavesdropper challenge', () => {
     test(`challenge states pass the lab's accessibility gate at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await boot(page, 'dark');
-      await page.locator('#attack-challenge').scrollIntoViewIfNeeded();
+      await page.locator('#challenge').scrollIntoViewIfNeeded();
       // The page's own control styles must not break the runner's layout.
       const label = await page.locator('#student-code-label').boundingBox();
       const reset = await page.locator('#student-reset').boundingBox();
@@ -86,10 +86,135 @@ test.describe('eavesdropper challenge', () => {
       await page.locator('#student-step').click();
       await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step');
       await scan(page, 'worked biased-pad attack, one committed game');
-      await page.locator('#student-code').fill('async function attack(oracle) { await oracle.challenge(null); return 0; }');
+      await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    oracle.challenge(None)\n    return 0\n');
       await page.locator('#student-run').click();
       await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');
       await scan(page, 'oracle error');
     });
   }
+});
+
+test('Challenge has the standard identity, order, Python default, redirects, and lazy kit/runtime links', async ({ page }) => {
+  const runtimeRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/pyodide/') || request.url().includes('/runtime-')) runtimeRequests.push(request.url());
+  });
+  await boot(page, 'dark');
+  await expect(page.locator('#challenge .challenge-title-row h2')).toHaveText('Challenge');
+  await expect(page.locator('#challenge .challenge-kind')).toHaveText('Distinguish');
+  await expect(page.locator('#challenge .challenge-level')).toHaveText('Beginner');
+  await expect(page.locator('#challenge')).toHaveAttribute('data-language', 'python');
+  await expect(page.locator('input[name="student-language"]')).toHaveCount(0);
+  await expect(page.locator('#student-code')).toHaveValue(/def adversary\(oracle\) -> int:/);
+  await expect(page.locator('#student-python-kit a')).toHaveAttribute('href', 'otp-vault-python-kit.zip');
+  await expect(page.locator('.challenge-callout a')).toHaveAttribute('href', '#challenge');
+  expect(await page.locator('.challenge-callout').evaluate((node) => node.previousElementSibling?.classList.contains('cl-hero'))).toBe(true);
+  await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+  await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
+  expect(await page.locator('[data-challenge-part]').evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.challengePart))).toEqual(
+    ['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit'],
+  );
+  expect(await page.locator('#app > section').last().getAttribute('id')).toBe('challenge');
+  expect(runtimeRequests).toEqual([]);
+
+  for (const legacy of ['#attack-challenge', '#student-adversary']) {
+    await page.goto(`./${legacy}`);
+    await expect(page.locator('#challenge')).toBeVisible();
+    expect(new URL(page.url()).hash).toBe('#challenge');
+  }
+  const kit = await page.request.get('./otp-vault-python-kit.zip');
+  expect(kit.status()).toBe(200);
+});
+
+test('result lifecycle preserves no-op events, retires edits, reruns freshly, and ignores an active duplicate', async ({ page }) => {
+  test.setTimeout(180_000);
+  await boot(page, 'dark');
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    return 0\n');
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  const first = await page.locator('#student-state').getAttribute('data-run-id');
+  for (const id of ['student-code', 'student-trials', 'student-prediction']) await page.locator(`#${id}`).dispatchEvent('input');
+  await page.locator('#student-exercise').dispatchEvent('change');
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#student-state')).toHaveAttribute('data-run-id', first!);
+  await page.locator('#student-trials').fill('11');
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'retired');
+  await expect(page.locator('#student-state')).toContainText('Run again');
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await page.locator('#student-run').dispatchEvent('click');
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  const second = await page.locator('#student-state').getAttribute('data-run-id');
+  expect(second).not.toBe(first);
+  await expect(page.locator('#student-batches-attempted')).toHaveText('2');
+});
+
+test('FAIL-CLOSED: Python exceptions and wrong return types name their actual cause', async ({ page }) => {
+  test.setTimeout(180_000);
+  await boot(page, 'dark');
+  for (const [source, message] of [
+    ['def adversary(oracle) -> int:\n    raise ValueError("student test failure")\n', 'ValueError: student test failure'],
+    ['def adversary(oracle) -> int:\n    return "m0"\n', 'must return the number 0 or 1'],
+  ]) {
+    await page.locator('#student-code').fill(source!);
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+    await expect(page.locator('#student-state')).toContainText(message!);
+    await expect(page.locator('#student-completed')).toHaveText('0');
+  }
+});
+
+test('FAIL-CLOSED: Python timeout terminates its worker and a later run recovers', async ({ page }) => {
+  test.setTimeout(180_000);
+  await boot(page, 'dark');
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    while True:\n        pass\n');
+  await page.locator('#student-step').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await expect(page.locator('#student-state')).toContainText(/exceeded its \d+ ms time limit/);
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    return 0\n');
+  await page.locator('#student-step').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
+  await expect(page.locator('#student-completed')).toHaveText('1');
+});
+
+test('FAIL-CLOSED: Python runtime-load failure explains the kit fallback and retries', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.route('**/pyodide/pyodide.asm.wasm', (route) => route.abort());
+  await boot(page, 'dark');
+  await page.locator('#student-step').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await expect(page.locator('#student-state')).toContainText(/Python could not be loaded|Python could not start/);
+  await expect(page.locator('#student-python-fallback a')).toHaveAttribute('href', 'otp-vault-python-kit.zip');
+  await page.unroute('**/pyodide/pyodide.asm.wasm');
+  await page.locator('#student-step').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
+});
+
+test('shared links import source without executing it', async ({ page, context }) => {
+  const source = 'def adversary(oracle) -> int:\n    raise RuntimeError("must not run during import")\n';
+  await boot(page, 'dark');
+  await page.locator('#student-code').fill(source);
+  await page.locator('#student-share').click();
+  const shared = await page.locator('#student-share-link').inputValue();
+  expect(shared).toContain('#share=');
+
+  const imported = await context.newPage();
+  const runtimeRequests: string[] = [];
+  imported.on('request', (request) => {
+    if (request.url().includes('/pyodide/') || request.url().includes('/runtime-')) runtimeRequests.push(request.url());
+  });
+  await imported.goto(shared);
+  await expect(imported.locator('#student-code')).toHaveValue(source);
+  await expect(imported.locator('#student-state')).toHaveAttribute('data-state', 'ready');
+  expect(runtimeRequests).toEqual([]);
+});
+
+test('FAIL-CLOSED: oversized share code names the cap and creates no link', async ({ page }) => {
+  await boot(page, 'dark');
+  await page.locator('#student-code').fill(`# ${'x'.repeat(9_000)}\ndef adversary(oracle) -> int:\n    return 0\n`);
+  await page.locator('#student-share').click();
+  await expect(page.locator('#student-share-status')).toContainText('too long to share as a link');
+  await expect(page.locator('#student-share-status')).toContainText('limit is 8,000');
+  await expect(page.locator('#student-share-link')).toHaveValue('');
 });

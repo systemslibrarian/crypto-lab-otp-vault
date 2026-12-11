@@ -1,17 +1,19 @@
 /**
- * Eavesdropper indistinguishability game for the student Attack Challenge.
+ * Eavesdropper indistinguishability game for the student Challenge.
  *
- * PrivK^eav (Katz and Lindell, Introduction to Modern Cryptography, Def. 2.5):
+ * PrivK^eav (Katz and Lindell, Introduction to Modern Cryptography,
+ * revised third edition, Definition 2.6):
  * the program submits two messages of equal length; the challenger draws a fair
  * bit b and a key, and returns the encryption of m_b; the program guesses b.
  * Perfect secrecy is exactly the statement that every program guesses with
- * probability 1/2 (KL Lemma 2.6).
+ * probability 1/2 (KL Lemma 2.7).
  *
  * Three pads, one interface:
  *   fresh      a uniform key, used once           — advantage 0 for ANY program
  *   biased     each key bit is 1 with probability 1/4, independently
  *   reused     one uniform key for two challenges  — the multiple-message game
- *              PrivK^mult (KL Def. 2.11 style); the one-time pad is not secure in it
+ *              PrivK^mult (KL Definition 3.18 and Proposition 3.19); the
+ *              one-time pad is not secure in it
  */
 import type { StudentGame, StudentQuery } from 'crypto-lab-hidden-bit/experiments';
 

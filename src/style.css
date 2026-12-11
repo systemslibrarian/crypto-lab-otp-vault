@@ -40,7 +40,9 @@
    data-theme on <html> and persists it in localStorage['theme'].
    Dark (:root above) is the default; no prefers-color-scheme. */
 :root[data-theme="light"] {
-  --accent: #6ea8fe;
+  /* Mid blue keeps dark button ink above 4.5:1 while the control fill and
+     candidate borders remain above 3:1 against both light surfaces. */
+  --accent: #4f86c6;
   --bg: #f6f8fa;
   --surface: #ffffff;
   --surface-2: #f0f3f6;
@@ -126,6 +128,36 @@ body {
 .cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--accent-text);}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--text);}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+
+.challenge-callout {
+  margin: -.35rem 0 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--border));
+  border-radius: .65rem;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+#app .challenge-callout a {
+  display: block;
+  padding: .72rem .9rem;
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .18em;
+}
+
+.lecture-reading {
+  max-width: 948px;
+  margin: 0 auto 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--text);
+}
+.lecture-reading h2 { margin-top: 0; }
+.reading-list { display: grid; gap: 1rem; padding-left: 1.3rem; }
+.reading-refs { display: block; color: var(--accent-text); font-weight: 700; }
+.reading-why { margin: .3rem 0 0; color: var(--text-dim); }
+.lecture-reading a { color: var(--accent-text); }
 
 .lab-intro {
   margin-bottom: 1.5rem;
@@ -943,7 +975,7 @@ button.btn--ghost:disabled {
 
 /* --- Student eavesdropper challenge (shared runner: crypto-lab-hidden-bit) ---
    The runner reads --student-* tokens; map them onto this lab's palette. */
-#attack-challenge.student-workspace {
+#challenge.student-workspace {
   --student-bg: var(--bg);
   --student-bg-raised: var(--surface);
   --student-surface: var(--surface);
@@ -974,4 +1006,5 @@ button.btn--ghost:disabled {
   border-radius: 10px;
   min-width: 0;
 }
-#attack-challenge.student-workspace .student-reference-code code { padding: 0; background-color: transparent; }
+#challenge.student-workspace .student-reference-code code { padding: 0; background-color: transparent; }
+#challenge.student-workspace .action-btn.primary:hover { background-color: var(--student-accent); }

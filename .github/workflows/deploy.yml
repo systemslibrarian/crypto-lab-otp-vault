@@ -62,6 +62,8 @@ jobs:
         run: npm audit
       - run: npx tsc --noEmit
       - run: npm test
+      - name: Native Python kit contract
+        run: npm run test:python
       - run: npm run test:workflow
       - run: npm run build
 
