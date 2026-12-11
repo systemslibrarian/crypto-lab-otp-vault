@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-otp-vault
+
+ ❯ src/otp/otp.test.ts (18 tests | 1 failed | 17 skipped) 3ms
+   ❯ Reconstruction: pinning a crib fixes BOTH plaintexts (2)
+     × rejects a contradictory overlapping crib instead of silently overwriting bytes 3ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 skipped (18)
+   Start at  05:14:11
+   Duration  89ms (transform 53%, import 23%, tests 15%, worker 9%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/otp/otp.test.ts > Reconstruction: pinning a crib fixes BOTH plaintexts > rejects a contradictory overlapping crib instead of silently overwriting bytes
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/otp/otp.test.ts:220:71
+    218|       true,
+    219|     );
+    220|     expect(() => pinCrib(first, strip, textToBytes("xxxx"), 0, true)).…
+       |                                                                       ^
+    221|       /conflicting pinned bytes at offset 0/,
+    222|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

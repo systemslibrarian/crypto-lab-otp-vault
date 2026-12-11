@@ -1,0 +1,37 @@
+
+ RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-otp-vault
+
+ ❯ src/otp/challenges.test.ts (7 tests | 1 failed | 6 skipped) 3ms
+   ❯ hex parse/format (3)
+     × rejects odd-length, non-hex, and embedded-prefix input 2ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  05:14:09
+   Duration  89ms (transform 53%, import 27%, tests 12%, worker 9%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/otp/challenges.test.ts > hex parse/format > rejects odd-length, non-hex, and embedded-prefix input
+AssertionError: expected Uint8Array[ 170, 187 ] to be null
+
+- Expected:
+null
+
++ Received:
+Uint8Array [
+  170,
+  187,
+]
+
+ ❯ src/otp/challenges.test.ts:22:32
+     20|     expect(parseHex("abc")).toBeNull(); // odd digits
+     21|     expect(parseHex("zz")).toBeNull(); // not hex
+     22|     expect(parseHex("aa0xbb")).toBeNull(); // 0x is not a deletion tok…
+       |                                ^
+     23|     expect(parseHex("aa,")).toEqual(new Uint8Array([0xaa])); // traili…
+     24|     expect(hexByteLength("aa0xbb")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

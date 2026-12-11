@@ -1,0 +1,35 @@
+
+ RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-otp-vault
+
+ ❯ src/otp/limits.test.ts (9 tests | 1 failed | 8 skipped) 29ms
+   × enumerated key images are injective at every key size and fifty ciphertexts 29ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  05:13:17
+   Duration  123ms (tests 52%, transform 32%, import 13%, worker 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/otp/limits.test.ts > enumerated key images are injective at every key size and fifty ciphertexts
+AssertionError: expected Set{ 190 } to deeply equal Set{ 190, 65 }
+
+- Expected
++ Received
+
+  Set {
+    190,
+-   65,
+  }
+
+ ❯ src/otp/limits.test.ts:14:28
+     12|   for(let n=0;n<=8;n++)for(let trial=0;trial<50;trial++){
+     13|     const c=random(256), expected=new Set(Array.from({length:2**n},(_,…
+     14|     expect(reachable(c,n)).toEqual(expected);expect(reachable(c,n).siz…
+       |                            ^
+     15|     const p=posterior(c,n);
+     16|     for(let m=0;m<256;m++)expect(p[m]).toEqual(rational(expected.has(m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

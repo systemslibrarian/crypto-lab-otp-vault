@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-otp-vault
+
+ ❯ src/otp/otp.test.ts (18 tests | 1 failed | 17 skipped) 5ms
+   ❯ OTP correctness (invariant 1) (4)
+     × fills keys larger than one Web Crypto request without exceeding its quota 4ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 skipped (18)
+   Start at  05:14:06
+   Duration  90ms (transform 54%, tests 19%, import 19%, worker 8%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/otp/otp.test.ts > OTP correctness (invariant 1) > fills keys larger than one Web Crypto request without exceeding its quota
+AssertionError: expected [ 65536 ] to deeply equal [ 65536, 1 ]
+
+- Expected
++ Received
+
+  [
+    65536,
+-   1,
+  ]
+
+ ❯ src/otp/otp.test.ts:70:25
+     68|       expect(key).toBeInstanceOf(Uint8Array);
+     69|       expect(key.length).toBe(65_537);
+     70|       expect(callSizes).toEqual([65_536, 1]);
+       |                         ^
+     71|       expect(key[0]).toBe(1);
+     72|       expect(key[65_536]).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

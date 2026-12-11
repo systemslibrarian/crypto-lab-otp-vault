@@ -1,0 +1,37 @@
+
+ RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-otp-vault
+
+ ❯ src/otp/limits.test.ts (9 tests | 1 failed | 8 skipped) 4ms
+   × Katz Lindell Example 2.8 reproduces the published three-quarters 3ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  05:13:48
+   Duration  97ms (transform 60%, import 20%, tests 13%, worker 7%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/otp/limits.test.ts > Katz Lindell Example 2.8 reproduces the published three-quarters
+AssertionError: expected { n: 14n, d: 27n } to deeply equal { n: 3n, d: 4n }
+
+- Expected
++ Received
+
+  {
+-   "d": 4n,
+-   "n": 3n,
++   "d": 27n,
++   "n": 14n,
+  }
+
+ ❯ src/otp/limits.test.ts:37:31
+     35|   // Book value supplied in the extension brief. The implementation en…
+     36|   // both periods and keys; this independently derived count is 2028 /…
+     37|   expect(vigenereExample28()).toEqual(rational(2028n,2704n));
+       |                               ^
+     38|   expect(format(vigenereExample28())).toBe('3/4');
+     39| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

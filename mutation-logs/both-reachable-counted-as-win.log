@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-otp-vault
+
+ ❯ src/otp/limits.test.ts (9 tests | 1 failed | 8 skipped) 4ms
+   × every distinct full-byte pair has exactly one-half winning probability 3ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  05:13:22
+   Duration  93ms (transform 59%, import 21%, tests 13%, worker 7%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/otp/limits.test.ts > every distinct full-byte pair has exactly one-half winning probability
+AssertionError: expected { n: 1n, d: 1n } to deeply equal { n: 1n, d: 2n }
+
+- Expected
++ Received
+
+  {
+-   "d": 2n,
++   "d": 1n,
+    "n": 1n,
+  }
+
+ ❯ src/otp/limits.test.ts:21:82
+     19|
+     20| it('every distinct full-byte pair has exactly one-half winning probabi…
+     21|   for(let a=0;a<256;a++)for(let b=0;b<256;b++)if(a!==b)expect(privKExa…
+       |                                                                                  ^
+     22| },30000);
+     23|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -154,7 +154,10 @@ try {
   evidence.allKilled = evidence.mutations.length === mutations.length;
   console.log(`All ${mutations.length} challenger and checker mutations were detected by executed tests; restored source passes ${evidence.restoredPassed} tests.`);
 } finally {
+  const serializedEvidence = JSON.stringify(evidence, null, 2) + '\n';
   mkdirSync(join(root, 'test-results'), { recursive: true });
-  writeFileSync(join(root, 'test-results/student-challenge-mutations.json'), JSON.stringify(evidence, null, 2) + '\n');
+  mkdirSync(join(root, 'docs/evidence'), { recursive: true });
+  writeFileSync(join(root, 'test-results/student-challenge-mutations.json'), serializedEvidence);
+  writeFileSync(join(root, 'docs/evidence/student-challenge-mutations.json'), serializedEvidence);
   rmSync(temporary, { recursive: true, force: true });
 }

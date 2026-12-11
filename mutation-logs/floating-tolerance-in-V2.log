@@ -1,0 +1,33 @@
+
+ RUN  v5.1.2 /Users/gmcas/repos/crypto-lab-otp-vault
+
+ ❯ src/otp/limits.test.ts (9 tests | 1 failed | 8 skipped) 9ms
+   × independent Shannon conditions agree on presets and a thousand valid random tables including exact near misses 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  05:13:26
+   Duration  98ms (transform 49%, tests 27%, import 18%, worker 6%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/otp/limits.test.ts > independent Shannon conditions agree on presets and a thousand valid random tables including exact near misses
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/otp/limits.test.ts:52:42
+     50|   const near=[10000000000000000n,10000000000000001n,10000000000000000n…
+     51|   expect(shannonConditions(PRESETS[0].table,near)).toBe(false);
+     52|   expect(lemma25(PRESETS[0].table,near)).toBe(false);
+       |                                          ^
+     53| });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

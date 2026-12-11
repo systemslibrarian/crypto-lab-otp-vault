@@ -1,0 +1,42 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › e2e/claims.spec.ts:818:1 › limits grid and secrecy verdict follow every enumerated candidate (6.0s)
+
+
+  1) [chromium] › e2e/claims.spec.ts:818:1 › limits grid and secrecy verdict follow every enumerated candidate 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator:  locator('#limits-secrecy')
+    Expected: "status status--danger"
+    Received: "status status--calm"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveClass" locator('#limits-secrecy') with timeout 5000ms
+      - waiting for locator('#limits-secrecy')
+        14 × locator resolved to <p role="status" id="limits-secrecy" class="status status--calm">…</p>
+           - unexpected value "status status--calm"
+
+
+      812 |     await expect(cell).toHaveAttribute('aria-label',`${m.toString(16).padStart(2,'0')} ${expected.has(m)?'possible':'ruled out'}; posterior ${expected.has(m)?actual.length===1?'1':`1/${actual.length}`:'0'}`);
+      813 |   }
+    > 814 |   await expect(page.locator('#limits-secrecy')).toHaveClass(n===8?'status status--calm':'status status--danger');
+          |                                                 ^
+      815 |   return expected;
+      816 | }
+      817 |
+        at limitsGrid (/Users/gmcas/repos/crypto-lab-otp-vault/e2e/claims.spec.ts:814:49)
+        at /Users/gmcas/repos/crypto-lab-otp-vault/e2e/claims.spec.ts:820:70
+
+    Error Context: test-results/claims-limits-grid-and-sec-06670--every-enumerated-candidate-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/claims.spec.ts:818:1 › limits grid and secrecy verdict follow every enumerated candidate 
+[WebServer] (node:72783) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:72842) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:72888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
