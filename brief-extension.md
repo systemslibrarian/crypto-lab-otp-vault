@@ -3,7 +3,7 @@
 **2026-10-20. Extension to a live lab; no new repository.** Written against
 `crypto-lab-otp-vault` at `726d4b9a65d9` and `audits/_MASTER-TEMPLATE.md` (catalog
 `f48d9d2f2f06`). Template §5: "Extend, never restructure." Source of the gap: Katz–Lindell,
-*Introduction to Modern Cryptography*, 3rd ed. (CRC Press, 2021), Chapter 2:
+*Introduction to Modern Cryptography*, revised 3rd ed. (CRC Press, 2025), Chapter 2:
 
 - Definition 2.3 (perfect secrecy) and Lemma 2.5 (the equivalent "every message gives the same
   ciphertext distribution" form).
