@@ -3,14 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      // Dark remains the default. Honor an explicit saved light preference so
-      // both maintained token sets can be exercised without a first-paint flash.
+      // Dark is the only theme. Pin it before first paint, and overwrite any
+      // 'light' a visitor stored back when the header carried a theme toggle.
       (function () {
-        var theme = 'dark';
         try {
-          if (localStorage.getItem('theme') === 'light') theme = 'light';
+          localStorage.setItem('theme', 'dark');
         } catch (e) {}
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', 'dark');
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

@@ -1,4 +1,6 @@
 import { test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { assertThisLab } from "./identity";
 import { boot, driveAllStates, expectBaselineNotStale, NARROW, scan } from "./gate";
 
 /**
@@ -14,13 +16,17 @@ import { boot, driveAllStates, expectBaselineNotStale, NARROW, scan } from "./ga
  * the same way, and panel 5 fed garbage hex, then each of the four built-in
  * challenges including the control that is designed not to break, then driven
  * from the keyboard and hand-edited so its ground truth withdraws. Every one of
- * those states is scanned, in both themes, at desktop and phone width.
+ * those states is scanned, in the one theme the page has (dark), at desktop and
+ * phone width.
  *
  * See `gate.ts` for why nothing is injected into the page, why each scan
  * asserts its content first, and why `violations` is not the whole oracle.
  */
 
-for (const theme of ["dark", "light"] as const) {
+/* Dark is the only theme (audits/_MASTER-TEMPLATE.md §3.2), so it is the only
+   one scanned. The :root[data-theme="light"] tokens in src/style.css are dead
+   code: nothing can reach them. */
+for (const theme of ["dark"] as const) {
   test(`no WCAG A/AA violations in ${theme} theme`, async ({ page }) => {
     test.setTimeout(900_000);
     await boot(page, theme);
@@ -62,7 +68,7 @@ test("the non-text baseline holds no entry this lab no longer produces", async (
   page,
 }) => {
   test.setTimeout(900_000);
-  for (const theme of ["dark", "light"] as const) {
+  for (const theme of ["dark"] as const) {
     await boot(page, theme);
     await driveAllStates(page, `${theme} / baseline staleness sweep`);
   }
@@ -80,4 +86,12 @@ test('limits accessible at 320px across exact results and errors', async ({page}
   await page.locator('#limits-example').click();await page.locator('[data-preset="2"]').click();await scan(page,'limits Vigenere and duplicate maps @320px');
   await page.locator('[data-preset="3"]').click();await scan(page,'limits perfectly secret addition @320px');
   await page.locator('#limits-target').fill('😀');await page.getByLabel('Weight of key 0',{exact:true}).fill('-1');await page.locator('#limits-verify').click();await scan(page,'limits errors @320px');
+});
+
+test("a stored light preference is overwritten: dark is the only theme", async ({ page }) => {
+  // Top frame only, as in gate.ts: the student runner's sandboxed iframes have no localStorage.
+  await page.addInitScript(() => { if (window.top === window) localStorage.setItem("theme", "light"); });
+  await assertThisLab(page, ".");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
 });

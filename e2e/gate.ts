@@ -99,7 +99,7 @@ async function expectNotBlank(page: Page, label: string): Promise<void> {
  * the emulation is applied imperatively BEFORE the navigation and then
  * *asserted* from inside the page.
  */
-export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
+export async function boot(page: Page, theme: 'dark'): Promise<void> {
   // A click on a control that never becomes actionable otherwise burns the
   // whole test timeout and reports nothing useful. 20s turns that silent hang
   // into a named failure naming the locator.
