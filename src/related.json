@@ -1,0 +1,6 @@
+[
+  { "id": "chacha20-stream", "title": "ChaCha20 Stream" },
+  { "id": "nonce-guard", "title": "Nonce Guard" },
+  { "id": "poly1305-mac", "title": "Poly1305 MAC" },
+  { "id": "vigenere-break", "title": "Vigenère Break" }
+]

@@ -147,16 +147,43 @@
          Edit this copy directly. This comment used to say to wait for a catalog
          snippet and not to hand-build one -- that tooling is gone, so waiting
          for it meant waiting forever. -->
+    <!-- The content column: the page above, Further reading, Related demos and the footer share its edges. -->
+    <div class="page-column">
     <main id="app"></main>
-    <section class="lecture-reading" id="lecture-reading" aria-labelledby="lecture-reading-title"></section>
+
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Panel 1 · Encrypt and decrypt, Panel 2 · Perfect secrecy, Panel 2b · Limits of perfect secrecy, Challenge.</strong> C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x" target="_blank" rel="noopener noreferrer">doi:10.1002/j.1538-7305.1949.tb00928.x</a>. Panel 1 · Encrypt and decrypt: The introduction and Section 10 state the perfect-secrecy setting and its key-space requirement; the browser’s random bytes are an illustration, not a proof that its environment meets those assumptions. Panel 2 · Perfect secrecy: Section 10 gives the equal-size characterization behind the one-key-per-candidate display at a fixed message length. Panel 2b · Limits of perfect secrecy: Section 10 supplies the fixed-message-length key-space lower bound modeled by the exhaustive finite table. Challenge: The perfect-pad exercise: every program wins exactly half of the games because of the perfect-secrecy theorem, not because of a batch of games.</li>
+      <li><strong>Panel 1 · Encrypt and decrypt.</strong> Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” Information Theoretic Security, 2011, pp. 6–24. <a href="https://doi.org/10.1007/978-3-642-20728-0_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-20728-0_2</a>. Panel 1 · Encrypt and decrypt: The introduction’s bit-flip example shows why perfect secrecy alone does not provide ciphertext integrity.</li>
+      <li><strong>Panel 2b · Limits of perfect secrecy, Panel 3 · Two-time pad, Challenge.</strong> Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” Cryptology ePrint Archive, Report 2012/383, revised 2012. <a href="https://eprint.iacr.org/2012/383" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Panel 2b · Limits of perfect secrecy: Sections 3.1–3.4 distinguish exact one-use secrecy over all allowed message distributions from repeated-use security. Panel 3 · Two-time pad: Section 3.4 explains why a one-use statement does not automatically cover repeated encryption under one key. Challenge: The reused-pad exercise leaves the one-use setting on purpose: two challenges under one key.</li>
+      <li><strong>Panel 2b · Prior and posterior, Challenge.</strong> Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482. <a href="https://doi.org/10.1007/978-3-662-48000-7_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-48000-7_23</a>. Panel 2b · Prior and posterior: The introduction and Section 3.1 frame privacy with imperfect sources; this lab’s independent one-quarter-bit posterior is a specific exact example, not a theorem about every weak source. Challenge: The biased-pad exercise uses one weak key only: independent key bits that are 1 with probability one quarter. Its predictions are worked out for that key alone.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/">Poly1305 MAC</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/">Vigenère Break</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
     <footer class="scripture-footer">
-      <p>Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">crypto-lab-chacha20-stream</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">crypto-lab-nonce-guard</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/">crypto-lab-poly1305-mac</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/">crypto-lab-vigenere-break</a></p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

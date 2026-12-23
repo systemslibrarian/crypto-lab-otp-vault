@@ -1,0 +1,51 @@
+{
+  "checkedUtc": "2026-12-11",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "title": "Communication Theory of Secrecy Systems*",
+      "authors": [
+        "C. E. Shannon"
+      ],
+      "year": 1949,
+      "venue": "Bell System Technical Journal, vol. 28, no. 4",
+      "pages": "656-715",
+      "catalogId": "TP021",
+      "citation": "C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715.",
+      "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+      "checkedUtc": "2026-12-11"
+    },
+    {
+      "doi": "10.1007/978-3-642-20728-0_2",
+      "title": "Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity",
+      "authors": [
+        "Akinori Kawachi",
+        "Christopher Portmann",
+        "Keisuke Tanaka"
+      ],
+      "year": 2011,
+      "venue": "Information Theoretic Security",
+      "pages": "6-24",
+      "catalogId": "CL968",
+      "citation": "Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” Information Theoretic Security, 2011, pp. 6–24.",
+      "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+      "checkedUtc": "2026-12-11"
+    },
+    {
+      "doi": "10.1007/978-3-662-48000-7_23",
+      "title": "Privacy with Imperfect Randomness",
+      "authors": [
+        "Yevgeniy Dodis",
+        "Yanqing Yao"
+      ],
+      "year": 2015,
+      "venue": "Advances in Cryptology – CRYPTO 2015",
+      "pages": "463-482",
+      "catalogId": "CL964",
+      "citation": "Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482.",
+      "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+      "checkedUtc": "2026-12-11"
+    }
+  ]
+}

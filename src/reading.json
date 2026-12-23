@@ -1,0 +1,37 @@
+[
+  {
+    "label": "Panel 1 · Encrypt and decrypt, Panel 2 · Perfect secrecy, Panel 2b · Limits of perfect secrecy, Challenge",
+    "citation": "C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715.",
+    "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+    "catalogId": "TP021",
+    "checkedUtc": "2026-12-11",
+    "note": "Panel 1 · Encrypt and decrypt: The introduction and Section 10 state the perfect-secrecy setting and its key-space requirement; the browser’s random bytes are an illustration, not a proof that its environment meets those assumptions. Panel 2 · Perfect secrecy: Section 10 gives the equal-size characterization behind the one-key-per-candidate display at a fixed message length. Panel 2b · Limits of perfect secrecy: Section 10 supplies the fixed-message-length key-space lower bound modeled by the exhaustive finite table. Challenge: The perfect-pad exercise: every program wins exactly half of the games because of the perfect-secrecy theorem, not because of a batch of games."
+  },
+  {
+    "label": "Panel 1 · Encrypt and decrypt",
+    "citation": "Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” Information Theoretic Security, 2011, pp. 6–24.",
+    "doi": "10.1007/978-3-642-20728-0_2",
+    "catalogId": "CL968",
+    "checkedUtc": "2026-12-11",
+    "note": "Panel 1 · Encrypt and decrypt: The introduction’s bit-flip example shows why perfect secrecy alone does not provide ciphertext integrity."
+  },
+  {
+    "label": "Panel 2b · Limits of perfect secrecy, Panel 3 · Two-time pad, Challenge",
+    "citation": "Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” Cryptology ePrint Archive, Report 2012/383, revised 2012.",
+    "doi": null,
+    "catalogId": "CL967",
+    "checkedUtc": "2026-12-11",
+    "officialSource": "https://eprint.iacr.org/2012/383",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
+    "note": "Panel 2b · Limits of perfect secrecy: Sections 3.1–3.4 distinguish exact one-use secrecy over all allowed message distributions from repeated-use security. Panel 3 · Two-time pad: Section 3.4 explains why a one-use statement does not automatically cover repeated encryption under one key. Challenge: The reused-pad exercise leaves the one-use setting on purpose: two challenges under one key."
+  },
+  {
+    "label": "Panel 2b · Prior and posterior, Challenge",
+    "citation": "Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482.",
+    "doi": "10.1007/978-3-662-48000-7_23",
+    "catalogId": "CL964",
+    "checkedUtc": "2026-12-11",
+    "note": "Panel 2b · Prior and posterior: The introduction and Section 3.1 frame privacy with imperfect sources; this lab’s independent one-quarter-bit posterior is a specific exact example, not a theorem about every weak source. Challenge: The biased-pad exercise uses one weak key only: independent key bits that are 1 with probability one quarter. Its predictions are worked out for that key alone."
+  }
+]

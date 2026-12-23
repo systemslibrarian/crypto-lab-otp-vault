@@ -116,14 +116,8 @@ Challenge game/scorer mutations (from a clean committed baseline).
 
 The current baseline is 99 unit tests, 24 native Python kit tests, 8 workflow-control
 tests, 43 production browser tests, 9 existing claim mutations, and 25 Challenge
-game/checker mutations. The production build is `tsc --noEmit && vite build`.
-
-## Related Demos
-
-- [crypto-lab-chacha20-stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) — a real stream cipher and the nonce-reuse failure that mirrors two-time-pad.
-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — AES-GCM nonce reuse and the SIV construction that defends against it.
-- [crypto-lab-poly1305-mac](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) — the key-reuse attack on a polynomial MAC.
-- [crypto-lab-vigenere-break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) — classical crib and frequency analysis, the ancestor of crib dragging.
+game/checker mutations. The production build is
+`npm run reading:check && tsc --noEmit && vite build`.
 
 ---
 
@@ -165,7 +159,28 @@ advantage and Wilson interval.
 
 ## Primary Sources
 
-- **Panels 1–2, limits, and the ideal-pad Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” *Bell System Technical Journal*, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
-- **Panel 1 integrity boundary.** Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” *Information Theoretic Security*, 2011, pp. 6–24. [doi:10.1007/978-3-642-20728-0_2](https://doi.org/10.1007/978-3-642-20728-0_2).
-- **Limits, two-time pad, and the reused-pad Challenge.** Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” *Cryptology ePrint Archive*, Report 2012/383, revised 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/383).
-- **Prior comparison and biased-pad Challenge scope.** Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” *Advances in Cryptology – CRYPTO 2015*, 2015, pp. 463–482. [doi:10.1007/978-3-662-48000-7_23](https://doi.org/10.1007/978-3-662-48000-7_23).
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Panel 1 · Encrypt and decrypt, Panel 2 · Perfect secrecy, Panel 2b · Limits of perfect secrecy, Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x). Panel 1 · Encrypt and decrypt: The introduction and Section 10 state the perfect-secrecy setting and its key-space requirement; the browser’s random bytes are an illustration, not a proof that its environment meets those assumptions. Panel 2 · Perfect secrecy: Section 10 gives the equal-size characterization behind the one-key-per-candidate display at a fixed message length. Panel 2b · Limits of perfect secrecy: Section 10 supplies the fixed-message-length key-space lower bound modeled by the exhaustive finite table. Challenge: The perfect-pad exercise: every program wins exactly half of the games because of the perfect-secrecy theorem, not because of a batch of games.
+- **Panel 1 · Encrypt and decrypt.** Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” Information Theoretic Security, 2011, pp. 6–24. [doi:10.1007/978-3-642-20728-0_2](https://doi.org/10.1007/978-3-642-20728-0_2). Panel 1 · Encrypt and decrypt: The introduction’s bit-flip example shows why perfect secrecy alone does not provide ciphertext integrity.
+- **Panel 2b · Limits of perfect secrecy, Panel 3 · Two-time pad, Challenge.** Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” Cryptology ePrint Archive, Report 2012/383, revised 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/383). Panel 2b · Limits of perfect secrecy: Sections 3.1–3.4 distinguish exact one-use secrecy over all allowed message distributions from repeated-use security. Panel 3 · Two-time pad: Section 3.4 explains why a one-use statement does not automatically cover repeated encryption under one key. Challenge: The reused-pad exercise leaves the one-use setting on purpose: two challenges under one key.
+- **Panel 2b · Prior and posterior, Challenge.** Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482. [doi:10.1007/978-3-662-48000-7_23](https://doi.org/10.1007/978-3-662-48000-7_23). Panel 2b · Prior and posterior: The introduction and Section 3.1 frame privacy with imperfect sources; this lab’s independent one-quarter-bit posterior is a specific exact example, not a theorem about every weak source. Challenge: The biased-pad exercise uses one weak key only: independent key bits that are 1 with probability one quarter. Its predictions are worked out for that key alone.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic
+record per DOI.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [Poly1305 MAC](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/)
+- [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/)
+
+<!-- END GENERATED RELATED DEMOS -->
