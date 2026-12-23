@@ -1,7 +1,21 @@
 {
   "checkedUtc": "2026-12-11",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records with a later checkedUtc were added from the OpenAlex lookup named in their metadataSource.",
   "records": [
+    {
+      "doi": "10.1109/jaiee.1926.6534724",
+      "title": "Cipher printing telegraph systems: For secret wire and radio telegraphic communications",
+      "authors": [
+        "G. S. Vernam"
+      ],
+      "year": 1926,
+      "venue": "Journal of the A.I.E.E., vol. 45, no. 2",
+      "pages": "109-115",
+      "catalogId": "CL30139",
+      "citation": "G. S. Vernam, “Cipher Printing Telegraph Systems: For Secret Wire and Radio Telegraphic Communications,” Journal of the A.I.E.E., vol. 45, no. 2, 1926, pp. 109–115.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/jaiee.1926.6534724",
+      "checkedUtc": "2026-12-23"
+    },
     {
       "doi": "10.1002/j.1538-7305.1949.tb00928.x",
       "title": "Communication Theory of Secrecy Systems*",
@@ -46,6 +60,38 @@
       "citation": "Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482.",
       "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
       "checkedUtc": "2026-12-11"
+    },
+    {
+      "doi": "10.1145/1180405.1180435",
+      "title": "A natural language approach to automated cryptanalysis of two-time pads",
+      "authors": [
+        "Joshua Mason",
+        "Kathryn Watkins",
+        "Jason M. Eisner",
+        "Adam Stubblefield"
+      ],
+      "year": 2006,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "235-244",
+      "catalogId": "TP067",
+      "citation": "Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS ’06), 2006, pp. 235–244.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180435",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/3133956.3134027",
+      "title": "Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2",
+      "authors": [
+        "Mathy Vanhoef",
+        "Frank Piessens"
+      ],
+      "year": 2017,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1313-1328",
+      "catalogId": "CL10394",
+      "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS ’17), 2017, pp. 1313–1328.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3133956.3134027",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

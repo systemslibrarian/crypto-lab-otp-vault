@@ -12,9 +12,12 @@ const page = readFileSync(resolve("index.html"), "utf8");
 const readme = readFileSync(resolve("README.md"), "utf8");
 const worksheet = readFileSync(resolve("docs/attack-challenge.md"), "utf8");
 const expectedDois = [
+  "10.1109/jaiee.1926.6534724",
   "10.1002/j.1538-7305.1949.tb00928.x",
   "10.1007/978-3-642-20728-0_2",
   "10.1007/978-3-662-48000-7_23",
+  "10.1145/1180405.1180435",
+  "10.1145/3133956.3134027",
 ];
 
 /** The exhibits the notes name, with the element id of each on the page. */
@@ -24,6 +27,7 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
   "Panel 2b · Limits of perfect secrecy": "panel-limits",
   "Panel 2b · Prior and posterior": "prior-comparison",
   "Panel 3 · Two-time pad": "panel-ttp",
+  "Panel 4 · Keystream reuse": "panel-keystream",
   Challenge: "challenge",
 };
 
