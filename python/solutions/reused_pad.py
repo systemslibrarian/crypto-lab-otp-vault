@@ -1,6 +1,12 @@
 def adversary(oracle) -> int:
-    a = bytes([0x41] * 16)
-    b = bytes([0x42] * 16)
-    c1 = oracle.challenge({"m0": a, "m1": a})
-    c2 = oracle.challenge({"m0": a, "m1": b})
-    return 0 if equal(c1, c2) else 1
+    x = bytes([0x41] * 16)  # AAAA...
+    y = bytes([0x42] * 16)  # BBBB...
+    same = {"m0": x, "m1": x}
+    differ = {"m0": x, "m1": y}
+    # 1st: x in both worlds.
+    c1 = oracle.challenge(same)
+    # 2nd: x if b = 0, y if b = 1.
+    c2 = oracle.challenge(differ)
+    # Same key twice: c2 == c1 only
+    # if x was encrypted again.
+    return 0 if c1 == c2 else 1

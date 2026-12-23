@@ -31,24 +31,39 @@ const webPlatform: EavPlatform = {
   randomBytes: (n) => crypto.getRandomValues(new Uint8Array(n)),
 };
 
+/**
+ * The refusals a student sees. The kit (python/labkit/game.py) uses the same
+ * words; python/fixtures/messages.json holds them once and both test suites
+ * read it.
+ */
+export const REFUSALS = {
+  notPair: 'challenge expects one dictionary with two messages: {"m0": bytes, "m1": bytes}.',
+  notBytes: (name: string): string => `${name} must be bytes (a Uint8Array in JavaScript).`,
+  length: (name: string): string => `${name} must have 1 to ${MAX_MESSAGE_BYTES} bytes.`,
+  sameLength: 'm0 and m1 must have the same length.',
+  limit: (limit: number): string => `This game allows ${limit} challenge${limit === 1 ? '' : 's'}.`,
+  answer: 'Return exactly 0 (m0 was encrypted) or 1 (m1 was encrypted).',
+  closed: 'This game is already closed.',
+} as const;
+
 function messageBytes(raw: unknown, name: string): Uint8Array {
-  if (!(raw instanceof Uint8Array)) throw new TypeError(`${name} must be a Uint8Array.`);
-  if (raw.length < 1 || raw.length > MAX_MESSAGE_BYTES) throw new RangeError(`${name} must have 1 to ${MAX_MESSAGE_BYTES} bytes.`);
+  if (!(raw instanceof Uint8Array)) throw new TypeError(REFUSALS.notBytes(name));
+  if (raw.length < 1 || raw.length > MAX_MESSAGE_BYTES) throw new RangeError(REFUSALS.length(name));
   return raw.slice();
 }
 
 function parsePair(raw: unknown): { m0: Uint8Array; m1: Uint8Array } {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || raw instanceof Uint8Array) {
-    throw new TypeError('challenge expects { m0, m1 }: two Uint8Array messages of equal length.');
+    throw new TypeError(REFUSALS.notPair);
   }
   const record = raw as Record<string, unknown>;
   const keys = Object.keys(record);
   if (keys.length !== 2 || !keys.includes('m0') || !keys.includes('m1')) {
-    throw new TypeError('challenge expects { m0, m1 }: two Uint8Array messages of equal length.');
+    throw new TypeError(REFUSALS.notPair);
   }
   const m0 = messageBytes(record.m0, 'm0');
   const m1 = messageBytes(record.m1, 'm1');
-  if (m0.length !== m1.length) throw new RangeError('m0 and m1 must have the same length.');
+  if (m0.length !== m1.length) throw new RangeError(REFUSALS.sameLength);
   return { m0, m1 };
 }
 
@@ -84,11 +99,11 @@ export async function createEavChallenge(mode: PadMode, platform: EavPlatform = 
   };
   const checkOpen = (): void => {
     if (failure) throw failure;
-    if (closed) throw new Error('This game is already closed.');
+    if (closed) throw new Error(REFUSALS.closed);
   };
   const parseResult = (raw: unknown): 0 | 1 => {
     checkOpen();
-    if (raw !== 0 && raw !== 1) return fail(new TypeError('Return exactly 0 (m0 was encrypted) or 1 (m1 was encrypted).'));
+    if (raw !== 0 && raw !== 1) return fail(new TypeError(REFUSALS.answer));
     return raw;
   };
   const limit = CHALLENGES[mode];
@@ -100,7 +115,7 @@ export async function createEavChallenge(mode: PadMode, platform: EavPlatform = 
         let pair: { m0: Uint8Array; m1: Uint8Array };
         try {
           pair = parsePair(raw);
-          if (used >= limit) throw new RangeError(`This game allows ${limit} challenge${limit === 1 ? '' : 's'}.`);
+          if (used >= limit) throw new RangeError(REFUSALS.limit(limit));
           used += 1;
         } catch (error) {
           return fail(error);

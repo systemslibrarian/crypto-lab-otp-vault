@@ -9,9 +9,11 @@ pinned to immutable release `2026.12.10.1`.
 This lab adapts `PrivKᵉᵃᵛ` from Katz and Lindell, *Introduction to Modern
 Cryptography*, revised third edition, Definition 2.6.
 
-1. The challenger draws a fair bit `b` and a pad.
-2. `adversary(oracle)` submits two byte strings of equal length, `m0` and `m1`.
-3. The oracle returns `m_b XOR pad`, and the adversary returns the integer `b`.
+1. The challenger draws a fair bit `b` and a pad (the key).
+2. `adversary(oracle)` calls `oracle.challenge({"m0": m0, "m1": m1})` with two
+   byte strings of the same length.
+3. The oracle returns `m_b XOR pad`, and the adversary returns its guess for `b`
+   (the integer 0 or 1). It wins when the guess is right.
 
 Perfect secrecy is equivalent to every adversary winning with probability
 exactly 1/2 (Lemma 2.7). The page reports success, the signed normalized
@@ -23,27 +25,41 @@ advantage `2p − 1`, and a Wilson interval from that run.
 | Biased pad | each pad bit is independently 1 with probability 1/4 | 1 |
 | Reused pad | one uniform pad for both queries | 2 |
 
-Each game samples a new hidden bit and new pad state. Messages contain 1–64
+Each game samples a new hidden bit and a new pad. Messages contain 1 to 64
 bytes and must have the same length. Invalid input, an extra query, a Python
-exception, timeout, missing answer or return value other than the integer 0 or
-1 invalidates the batch instead of being counted as a loss.
+exception, a game longer than 4 seconds, a missing answer or a return value
+other than 0 or 1 (`True` and `False` count as 1 and 0) stops the batch
+instead of being counted as a loss.
 
 ## Python entry point
 
 ```python
 def adversary(oracle) -> int:
+    # Choose two messages of the same
+    # length, 1 to 64 bytes each.
     m0 = bytes([0])
     m1 = bytes([1])
-    ciphertext = oracle.challenge({"m0": m0, "m1": m1})
-    # Replace this fixed answer with a test of ciphertext.
+    pair = {"m0": m0, "m1": m1}
+    # c = (m0 or m1) XOR key
+    c = oracle.challenge(pair)
+    print("ciphertext:", c.hex())
+    # TODO: test c, then return
+    # 0 (for m0) or 1 (for m1).
     return 0
 ```
 
-The helpers `hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, and
-`complement` are in scope. The browser runs Python in a dedicated Worker. An
-external deadline can terminate an infinite loop, and a later Run starts with
-a clean worker. Shared links encode source code only and never execute imported
-code automatically.
+The helpers `hex`, `xor`, `blocks`, `concat`, `equal`, `complement` and `fill`
+are in scope, next to Python's own `bytes`. The browser runs Python in a
+separate worker, and the game stays on the page: the program never sees the
+key or the bit. A time limit of 4 seconds per game stops an endless loop, and a
+later run starts a new worker. Shared links contain only the source code and
+never run it by themselves.
+
+The take-home kit (`python/`, also downloadable from the panel) plays the same
+games with `python run_game.py <program> --mode fresh|biased|reused`. It runs
+the program in a separate Python process that gets only `oracle.challenge`,
+with the same limits, the same refusal texts and the same 4-second limit as
+the page.
 
 ## Predictions derived before implementation
 
@@ -53,7 +69,8 @@ code automatically.
 | count bits in 16 zero bytes versus 16 `ff` bytes, threshold 64 | biased | `1 − 6.948626 × 10⁻¹⁰` | approximately 1 |
 | count bits in one zero byte versus one `ff` byte, threshold 4 | biased | `3807/4096` | `1759/2048` |
 | one-bit version | biased | `3/4` | `1/2` |
-| query `(a,a)`, then `(a,b)`, and compare ciphertexts | reused | exactly 1 | 1 |
+| query `(x,x)`, then `(x,y)`, and compare ciphertexts | reused | exactly 1 | 1 |
+| control: query `(x,y)` twice, and compare ciphertexts | reused | exactly 1/2 | 0 |
 
 The biased-pad values are exact binomial calculations. In the 16-byte case an
 error requires at least 64 of 128 independent pad bits to be 1, against an
@@ -63,11 +80,15 @@ queries rather than presenting the textbook list syntax.
 
 ## Independent controls and checks
 
-`src/otp/eav-challenge.test.ts` checks the XOR equation, biased-bit threshold,
-pad reuse, query limits, fatal errors, equal observations in both worlds, and
-the independently derived predictions. `python/tests/test_kit.py` repeats the
-same contract natively. Browser and Python implementations independently
-reproduce `python/fixtures/vectors.json`.
+`src/otp/eav-challenge.test.ts` checks the XOR equation, the biased-bit
+threshold and bit order, pad reuse, the query limits, every message rule with
+its exact text, fatal errors, fresh keys and bits in every game, the outcome
+texts and the post-game record, equal observations in both worlds, and the
+independently derived predictions, including the reused-pad control.
+`python/tests/test_kit.py` repeats the same contract for the kit and also
+checks that the program cannot reach the game. Browser and Python
+implementations independently reproduce `python/fixtures/vectors.json`, and
+both read their refusal texts from `python/fixtures/messages.json`.
 
 The acceptance suite also covers actual edits retiring a result, no-op events
 preserving it, deliberate reruns receiving fresh run identifiers, duplicate

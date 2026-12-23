@@ -1,5 +1,5 @@
 """OTP Vault Challenge kit."""
 
-from .game import EavGame, GameError
+from .game import EXERCISES, EavGame, GameError, Outcome
 
-__all__ = ["EavGame", "GameError"]
+__all__ = ["EXERCISES", "EavGame", "GameError", "Outcome"]

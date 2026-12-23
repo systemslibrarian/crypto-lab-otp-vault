@@ -1,19 +1,19 @@
 {
-  "recordedAt": "2026-12-11T10:12:54.434Z",
-  "baselinePassed": 11,
+  "recordedAt": "2026-12-23T04:57:12.508Z",
+  "baselinePassed": 19,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "index-DGiwRaiJ.js",
-    "sha256": "3e15b584beabf43bb8a8f860b5a08b224aa1d793a6f652342f5b9d9d7dc95ef7"
+    "file": "index-9xiJxp0d.js",
+    "sha256": "c2192e0086ba023b77cc7e5da1844f2170f835abcedc1c24c290a784d60f6dbb"
   },
   "validationCommand": "npm run build",
   "sources": {
-    "src/otp/eav-challenge.ts": "b1b325fe8b57a97c27ed0947a5d2ec29e177095949365acf2646bc4786a7dc84"
+    "src/otp/eav-challenge.ts": "04265d64efbbd3fc5195251cf1537997b9ec755c0d91f6cc85283762d7d761bb"
   },
   "testsSha256": {
-    "src/otp/eav-challenge.test.ts": "ead33f50367cec8d4fa875254a417a14ef2dcd7263212b8e7cfb63d02cfc6ba2"
+    "src/otp/eav-challenge.test.ts": "484aefac0a840f93ebe61c07e38036d2cdb0804ecc3392fe8f46f4b7eb5f1acf"
   },
-  "runnerSha256": "d2dc24a2de91286aaeda0269be5e6534fa1f512122f941af73d45ab21864fb7b",
+  "runnerSha256": "be352b2705132ba412f39966fec61fc6f56de716e4d497c56f31509e1147d5df",
   "sharedRunner": {
     "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
@@ -23,9 +23,10 @@
       "name": "inverted scorer",
       "owner": "eavesdropper game mechanics returns m_b XOR key for the bit drawn from the low bit of one random byte",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:48:52\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:48:52\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
+        "eavesdropper game rules, texts and record the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
         "worked programs meet the exact predictions biased pad, 16 bytes: the bit-counting program wins every game",
         "worked programs meet the exact predictions biased pad, 1 byte: success about 3807/4096",
         "worked programs meet the exact predictions reused pad: the two-challenge program wins every game"
@@ -33,12 +34,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-QFcCobww.js",
-        "sha256": "f6c1958060b33815acc6fbcdc124e4a651b4586f817686aa92253e73d1d3fefa"
+        "file": "index-CMSA6_wc.js",
+        "sha256": "abc7d216d79df651aefe2f316156744c2ae592abc9af0f233b54451daa075430"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "db4c20db055d3a400224f9ba8e4cd0dfc7231494232d6243c59a6bd5de6b5c30"
+        "src/otp/eav-challenge.ts": "c56b615a36dd822ae314bc0212db8dadd5f23cf5ea668b7d684c88272fa37a7a"
       },
       "killed": true
     },
@@ -46,10 +47,11 @@
       "name": "reversed worlds",
       "owner": "eavesdropper game mechanics returns m_b XOR key for the bit drawn from the low bit of one random byte",
       "failureMessages": [
-        "AssertionError: expected [ 241, 203, 169, 135 ] to deeply equal [ 10, 50, 86, 126 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:47:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ 241, 203, 169, 135 ] to deeply equal [ 10, 50, 86, 126 ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:47:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "eavesdropper game mechanics the reused pad encrypts both challenges under one key",
+        "eavesdropper game rules, texts and record the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
         "worked programs meet the exact predictions biased pad, 16 bytes: the bit-counting program wins every game",
         "worked programs meet the exact predictions biased pad, 1 byte: success about 3807/4096",
         "worked programs meet the exact predictions reused pad: the two-challenge program wins every game"
@@ -57,12 +59,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BaCS6H5z.js",
-        "sha256": "fd253e934f383e2e9ee0f9c43a07049ddef9983a13885751065967c3b94fa795"
+        "file": "index-CPzc2yrs.js",
+        "sha256": "7f2f5640367d8768d301b1984bf5cfc6be254806728baee7df6d823844995127"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "8671b8d68c2254d22b2b620d5ecc7424fbded3e089230fa1bcc9c92f3cfe324e"
+        "src/otp/eav-challenge.ts": "8e8826581c62b7ac595abf4d1ba17d584b07daa32a981d0bcda70a28fb858d51"
       },
       "killed": true
     },
@@ -70,21 +72,24 @@
       "name": "fixed challenge bit",
       "owner": "eavesdropper game mechanics returns m_b XOR key for the bit drawn from the low bit of one random byte",
       "failureMessages": [
-        "AssertionError: expected [ 241, 203, 169, 135 ] to deeply equal [ 10, 50, 86, 126 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:47:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ 241, 203, 169, 135 ] to deeply equal [ 10, 50, 86, 126 ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:47:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "eavesdropper game mechanics the reused pad encrypts both challenges under one key",
-        "worked programs meet the exact predictions biased pad, 1 byte: success about 3807/4096"
+        "eavesdropper game rules, texts and record every game draws a new key and a new bit from the random source",
+        "eavesdropper game rules, texts and record the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
+        "worked programs meet the exact predictions biased pad, 1 byte: success about 3807/4096",
+        "worked programs meet the exact predictions reused pad, control: the same program with two identical challenges is at chance"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-l5hQsT_3.js",
-        "sha256": "f3d389384e55e2413b4b91d5ef76fbbfa96acc5a4e41acf30f40a6485de23936"
+        "file": "index-CTBUlwm9.js",
+        "sha256": "e171a9c6e368ffa6473acc7e137bf23732957cccf318be86bc616f6952e570dc"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "69eb42d2fb3ce9a426d9b516c67bd5e5725a27bcc711f9fafdeb76a6d62ad922"
+        "src/otp/eav-challenge.ts": "7489e2b85e7250550ded99f9251705daf682460a9f42c360536c01434ab28193"
       },
       "killed": true
     },
@@ -92,7 +97,7 @@
       "name": "biased pad is actually unbiased",
       "owner": "eavesdropper game mechanics biased key bits are 1 exactly when a draw is below 64 (probability 1/4)",
       "failureMessages": [
-        "AssertionError: expected 0.5 to be 0.25 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:53:34\n    at file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///Users/gm"
+        "AssertionError: expected 0.5 to be 0.25 // Object.is equality\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:53:34\n    at file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:"
       ],
       "otherFailures": [
         "worked programs meet the exact predictions biased pad, 16 bytes: the bit-counting program wins every game",
@@ -101,12 +106,12 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-r2PsgK5z.js",
-        "sha256": "6478f18d57de4b34350411412a20e7cf98077b7a227f2959ffff32fc58b96733"
+        "file": "index-B4UvhA7I.js",
+        "sha256": "428a1d75682c921f7d3fd6e3043bf50fb430ac2cd2a3929b8c038b13b14a3319"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "93d4abbc7440d94bf4da03ab7d2394a8ac545e897a57ce3ec2254b84599b68b0"
+        "src/otp/eav-challenge.ts": "4fef4365aaef2c118e14da3b793a8a82a444bf27439698f8c7b7bbb499630ccc"
       },
       "killed": true
     },
@@ -114,18 +119,20 @@
       "name": "biased bits set from the wrong side of the threshold",
       "owner": "eavesdropper game mechanics biased key bits are 1 exactly when a draw is below 64 (probability 1/4)",
       "failureMessages": [
-        "AssertionError: expected [ +0, +0, +0, +0 ] to deeply equal [ 255, 255, 255, 255 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:60:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ +0, +0, +0, +0 ] to deeply equal [ 255, 255, 255, 255 ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:60:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "eavesdropper game rules, texts and record biased key bits fill each byte from the most significant bit"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CstNzwiN.js",
-        "sha256": "b6239404e8f8cd1758c672a37bf76a847442962da52bd2b86770738864e2040d"
+        "file": "index-Dvpx9IUN.js",
+        "sha256": "6586da4c9ab8fc6e61b17522a8e4564f0fb07cffe8fd907d745c17ea32c34c41"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "108b99accdb0d04afea2792aa79b4de64c4cdb933c8d69903f2eba4f4bf13d34"
+        "src/otp/eav-challenge.ts": "c15da8b4b3dccdfebee7ef12161f369d7d4f528a8d9ffe697f2f66e8d345bb11"
       },
       "killed": true
     },
@@ -133,18 +140,18 @@
       "name": "reused pad gets a new key for its second challenge",
       "owner": "worked programs meet the exact predictions reused pad: the two-challenge program wins every game",
       "failureMessages": [
-        "AssertionError: expected 0.47 to be 1 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:134:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0.47 to be 1 // Object.is equality\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:223:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BbsQragg.js",
-        "sha256": "6ab7f5cac7bd44c0e8b7741cfc09a7a8b994adc143fb7f2979a1befecb897c8a"
+        "file": "index-CR5x5ZTz.js",
+        "sha256": "e141fb0f068203bd843222230ada2a514290392b53dea18cfae90fcb49f78358"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "63f076059d13c1068af9cbfc7d7a517f933686b2f823e17387d8f0b2f7894658"
+        "src/otp/eav-challenge.ts": "ac732c9398eedef7683f78407a5c71e9781f238599e9c31b5ea9f9330b7bdb32"
       },
       "killed": true
     },
@@ -152,18 +159,18 @@
       "name": "extra challenge permitted",
       "owner": "eavesdropper game mechanics the fresh and biased pads allow exactly one challenge, the reused pad two",
       "failureMessages": [
-        "Error: promise resolved \"Uint8Array[ 58 ]\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.te"
+        "Error: promise resolved \"Uint8Array[ 170 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:79:46\n    at process.processTicksAndRejections (node:internal/proce"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CTv3SmpV.js",
-        "sha256": "7261b5272719ed697b85182e7c98625be1ff5bbeb84b600f40c594b574fb4f70"
+        "file": "index-k7E79N6A.js",
+        "sha256": "ddb36c50809fb6e6d71e756bd7baee2a9cf6658395497fe0b36bde826530d5dd"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "ca13c11a2e55cc251fdd82ed1002913a5237247ebb80ecb2ef7c295a24be3ae5"
+        "src/otp/eav-challenge.ts": "4f3f068a15c23567fc7cf36d6941b7d8f6b1791afe2f2e882adde42f488ecf9f"
       },
       "killed": true
     },
@@ -171,18 +178,20 @@
       "name": "unequal message lengths accepted",
       "owner": "eavesdropper game mechanics rejects messages of unequal length, and the failure stays fatal",
       "failureMessages": [
-        "Error: promise resolved \"Uint8Array[ 9, 57 ]\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge"
+        "Error: promise resolved \"Uint8Array[ 139, 226 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:86:91\n    at process.processTicksAndRejections (node:internal/"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "eavesdropper game rules, texts and record message rules in the page order, each with its exact text, and every refusal ends the game"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-hhZe30G5.js",
-        "sha256": "8352c046d0356ceffef4ddde7714bd7ade189a8998118c4675bc45fcb0d55e20"
+        "file": "index-BbMik9Xk.js",
+        "sha256": "310afebf9dac6ba126c34ceb79a00436cdb649c11f6af1680ac907fededdf9b7"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "2e5d54f16b21d3c852c93ea87ce9a723f055c3e8e0d86f758f81e36e82f66a71"
+        "src/otp/eav-challenge.ts": "d03f1d45060cbc78472142ce3fc8f93d9a7b241cceaf239692ba68645ce49485"
       },
       "killed": true
     },
@@ -190,20 +199,21 @@
       "name": "forgotten sticky failure",
       "owner": "eavesdropper game mechanics rejects messages of unequal length, and the failure stays fatal",
       "failureMessages": [
-        "Error: promise resolved \"Uint8Array[ 39, 151 ]\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challen"
+        "Error: promise resolved \"Uint8Array[ 82, 111 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:87:91\n    at process.processTicksAndRejections (node:internal/p"
       ],
       "otherFailures": [
-        "eavesdropper game mechanics the fresh and biased pads allow exactly one challenge, the reused pad two"
+        "eavesdropper game mechanics the fresh and biased pads allow exactly one challenge, the reused pad two",
+        "eavesdropper game rules, texts and record message rules in the page order, each with its exact text, and every refusal ends the game"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-5t_wdC6h.js",
-        "sha256": "aa1a40c72b638bbc479adf652fc291f146c755ff7476e92d89951171d57ce8f9"
+        "file": "index-C1XG91bG.js",
+        "sha256": "3d0e0eb47dfcc5af4ed04707f1d2b56e8d0b61933e473b29ed4176fe658ebac2"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "cdd55aefe88b915533096c567bef9aa1b9f3818e5b95a88d67315102a6f0e9c8"
+        "src/otp/eav-challenge.ts": "54d65db500138ff1841099a02bd61e1340b8e80d89150550fdd38590c575b7fc"
       },
       "killed": true
     },
@@ -211,18 +221,18 @@
       "name": "scored with pending challenge",
       "owner": "eavesdropper game mechanics rejects a result while a challenge is outstanding",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:93:34\n    at process.processTicksAndRej"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1737:25)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:93:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BUG4dUVX.js",
-        "sha256": "e2ced47866f21927c2546962b0a665c01aade11f036722fbca744395e61e6ef2"
+        "file": "index-DKByrprz.js",
+        "sha256": "d8f7a54f9ea7418039a154acecfed3b789cde9f561d3789e7cc74e8d0c674973"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "0cf77b16252bb2b5baf8f4b510cc352b0a37b6ff52a8144c95285cb23126d419"
+        "src/otp/eav-challenge.ts": "a2450b5964353c6f00b00f2eec3f59090da684a8d64eafba86c6ed2f79b53f32"
       },
       "killed": true
     },
@@ -230,18 +240,18 @@
       "name": "world-dependent error message",
       "owner": "eavesdropper game mechanics both worlds give identical representations and identical exact errors",
       "failureMessages": [
-        "AssertionError: expected [ '[object Uint8Array]', '3', …(6) ] to deeply equal [ '[object Uint8Array]', '3', …(6) ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:109:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ '[object Uint8Array]', '3', …(6) ] to deeply equal [ '[object Uint8Array]', '3', …(6) ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:109:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DKqOT7tT.js",
-        "sha256": "16778d9a3e4ae564ce583d6d3dedc9a17df05a9ae2cf8668dfe724b285913405"
+        "file": "index-DY6iYlcW.js",
+        "sha256": "4b40a266407f5c476dc82b7b91244f940984394eeb829a773e09eb604f7bad48"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "1e00320af53fa293ab55540609a620e977059e3cac0348e55e36346f7edb8a9e"
+        "src/otp/eav-challenge.ts": "22b85cbdb08d059c7b8e1534d6b35dba4388b093af2ee5baec148513e6f73a7f"
       },
       "killed": true
     },
@@ -249,26 +259,280 @@
       "name": "world-dependent response representation",
       "owner": "eavesdropper game mechanics both worlds give identical representations and identical exact errors",
       "failureMessages": [
-        "AssertionError: expected [ '[object Uint8Array]', '3', …(6) ] to deeply equal [ '[object Array]', '3', …(6) ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/otp-vault-challenge-mutations-xrM0Rw/src/otp/eav-challenge.test.ts:109:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ '[object Uint8Array]', '3', …(6) ] to deeply equal [ '[object Array]', '3', …(6) ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:109:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DVgbcuqr.js",
-        "sha256": "9fbb8fae9d25757425853b86fbd92dceb60f6f8eb7cf3f7706901b5d0dad5157"
+        "file": "index-CgvuBdpU.js",
+        "sha256": "43ef231a2a18357fff3a7c2aea63085523820af99d44a0a971e8176d7e166bc7"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
-        "src/otp/eav-challenge.ts": "20ac2711c7b3ecd87241c8fb53fc0cf4e43289a289244d460c6ee30d9d937a0b"
+        "src/otp/eav-challenge.ts": "0103fc1d2057383ddce20ae8d83e332dafffbbf3013609693c83ad66f35a1c79"
+      },
+      "killed": true
+    },
+    {
+      "name": "empty message accepted",
+      "owner": "eavesdropper game rules, texts and record message rules in the page order, each with its exact text, and every refusal ends the game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:136:73\n    at process.processTicksAndRejections (node:internal/process/t"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-BwxwEyqT.js",
+        "sha256": "9e095cb57169838f17e00633747d9f6e0227facf67d61f4e0cf1d364a0d40814"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "48be5a9ecc89429c4a786be5be0af3f8c7637ce318b9908d71ed869502c03930"
+      },
+      "killed": true
+    },
+    {
+      "name": "65-byte message accepted",
+      "owner": "eavesdropper game rules, texts and record message rules in the page order, each with its exact text, and every refusal ends the game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(66) ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:136:73\n    at process.processTicksAndRejecti"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-C1oti-Yi.js",
+        "sha256": "15a848a4ab0844b30c1e27cdcfec61ecefc93e598ce472eaf65131e75de25c63"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "7eb218361b2983cca071fb54a9f1ae401025223280686a3d485c906e0f30ae20"
+      },
+      "killed": true
+    },
+    {
+      "name": "list message accepted as bytes",
+      "owner": "eavesdropper game rules, texts and record message rules in the page order, each with its exact text, and every refusal ends the game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 1 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:136:73\n    at process.processTicksAndRejections (node:internal/proces"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-CxTCfMiV.js",
+        "sha256": "1c81791c5884dae57ab39d644cab6ae5ad899d13fd8f4cb55e977fed2e2486ab"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "0744b5f255adb98730c4e17432d5b277ed914338c1ca3d761dd60cefbc0d9654"
+      },
+      "killed": true
+    },
+    {
+      "name": "extra dictionary key accepted",
+      "owner": "eavesdropper game rules, texts and record message rules in the page order, each with its exact text, and every refusal ends the game",
+      "failureMessages": [
+        "Error: promise resolved \"Uint8Array[ 0 ]\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:136:73\n    at process.processTicksAndRejections (node:internal/proces"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-D86_dSHJ.js",
+        "sha256": "7daf614ba46f00e70ce720b5774cd2e792c9b52109da2175dcf99377e7aecbe3"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "4ad13099d35f9efae32d115ee415419aaa63eef8b119780402c3a5af0ebef0a3"
+      },
+      "killed": true
+    },
+    {
+      "name": "missing m1 key not named as a wrong dictionary",
+      "owner": "eavesdropper game rules, texts and record message rules in the page order, each with its exact text, and every refusal ends the game",
+      "failureMessages": [
+        "Error: {\"m0\":{\"0\":0},\"x\":{\"0\":0}}: expected [Function] to throw error including 'challenge expects one dictionary with…' but got 'm1 must be bytes (a Uint8Array in Jav…'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1696:22)\n    at /tmp/otp-vault-challenge-mutations"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-BK6GjN3I.js",
+        "sha256": "2d976640b4ec6d0f79ba3d73ed4e329a71cbe32125289ec6419ce3091b5bb237"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "0d320b269170c70383ff5863a3ce5e18f1c8c622a0dac7453797619ccfb716ac"
+      },
+      "killed": true
+    },
+    {
+      "name": "64-byte message refused",
+      "owner": "eavesdropper game rules, texts and record accepts messages of exactly 1 and exactly 64 bytes",
+      "failureMessages": [
+        "AssertionError: expected 'm0 must have 1 to 64 bytes.' to deeply equal [ 11, 48, 85, 122, 159, 196, …(58) ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:148:57\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "eavesdropper game rules, texts and record every game draws a new key and a new bit from the random source"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-DfFnxSxW.js",
+        "sha256": "81608ef1d9115fd020c028e00d74a75061bc9d4a9232a1683c06c5a914747c1a"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "592bd994aca230536b3ce5c2bfae0e07913a01558b9ab815e3f7d10ef5a10377"
+      },
+      "killed": true
+    },
+    {
+      "name": "biased key bits in the wrong order",
+      "owner": "eavesdropper game rules, texts and record biased key bits fill each byte from the most significant bit",
+      "failureMessages": [
+        "AssertionError: expected [ 1, 2 ] to deeply equal [ 128, 64 ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:156:100\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-ClWEGzSZ.js",
+        "sha256": "cef796063de89b1a0adc07efb054bb35826d9b93208cc386695a9ecd9d40aa64"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "bab54faed8ef2ed3a395b9525ed5e7d1507f3022dcb2115008a196b707b89504"
+      },
+      "killed": true
+    },
+    {
+      "name": "fixed key for every game",
+      "owner": "eavesdropper game rules, texts and record every game draws a new key and a new bit from the random source",
+      "failureMessages": [
+        "AssertionError: fresh: expected 1 to be 40 // Object.is equality\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:169:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "eavesdropper game mechanics returns m_b XOR key for the bit drawn from the low bit of one random byte",
+        "eavesdropper game mechanics the reused pad encrypts both challenges under one key",
+        "eavesdropper game rules, texts and record accepts messages of exactly 1 and exactly 64 bytes",
+        "eavesdropper game rules, texts and record the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-Daly1TU0.js",
+        "sha256": "9b43725186f049fdf89b1d46771346bb92215b78070a89b63b3ba9c16f088693"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "03bed4ec4b41e15e799ecee7fdfe65448d5c6106582c7fe44e5d7db51d69cf0c"
+      },
+      "killed": true
+    },
+    {
+      "name": "answer 2 counted as 1",
+      "owner": "eavesdropper game rules, texts and record only 0 and 1 are answers, and a finished game is closed",
+      "failureMessages": [
+        "AssertionError: 2: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1737:25)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:177:62\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-BW8TUgSt.js",
+        "sha256": "c61cf67d41ef2a879c6ddf22cce142b72afa623c685e697f8a27bfa9d3145f11"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "9e9d3ef0885186898874eaad33a394ad51122a6498e75d4663b44e63641a275e"
+      },
+      "killed": true
+    },
+    {
+      "name": "finished game stays open",
+      "owner": "eavesdropper game rules, texts and record only 0 and 1 are answers, and a finished game is closed",
+      "failureMessages": [
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1737:25)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:182:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-C4lPRRbE.js",
+        "sha256": "2d425e7acbd03a9aef1c239d48945883d0b81516c23732be3b052111ce47d73d"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "57b041ed6c8a54d84cf7773188541cf5d81ccbc6eace0729538aebbc1f828511"
+      },
+      "killed": true
+    },
+    {
+      "name": "detail names the guess instead of the encrypted message",
+      "owner": "eavesdropper game rules, texts and record the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
+      "failureMessages": [
+        "AssertionError: expected { won: false, …(5) } to match object { won: false, …(2) }\n(7 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-otp-vault/node_modules/chai/index.js:1737:25)\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:196:18\n    at process.processTicksAndReject"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-DftJBkVF.js",
+        "sha256": "18015602ff3826a35b1cc79ded5f9d77d0662b35dd655e010811ccc0db6d27d2"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "014e37942c41eb1fbf94f89e935d02061377556667d6e0e7bfe8836ea4ec69d6"
+      },
+      "killed": true
+    },
+    {
+      "name": "record counts the limit instead of the challenges",
+      "owner": "eavesdropper game rules, texts and record the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
+      "failureMessages": [
+        "AssertionError: expected { pad: 'reused', challenges: 2 } to deeply equal { pad: 'reused', challenges: 1 }\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:193:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-CD_tTl1e.js",
+        "sha256": "dea0491527093f3d6199cc58bfea3b2044b2b33cc2aacdc8c03b22f13371219b"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "dea285cf2c88801f6b7128a6a95aa9008d7befc197028e8f973c3797b679b521"
+      },
+      "killed": true
+    },
+    {
+      "name": "transcript shows the message instead of the ciphertext",
+      "owner": "eavesdropper game rules, texts and record the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
+      "failureMessages": [
+        "AssertionError: expected [ { method: 'challenge', …(2) } ] to deeply equal [ { method: 'challenge', …(2) } ]\n    at /tmp/otp-vault-challenge-mutations-OGf0hK/src/otp/eav-challenge.test.ts:194:25\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-otp-vault/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-BzpMDSxo.js",
+        "sha256": "71d6b93a0169de246e9877f3bc63a0ca1cbd5f413cbb59e124ed567b1c7d9dbf"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/otp/eav-challenge.ts": "06f6b4a06cd4f334f301470fa7807cabe7f47330f58407eb7aade1cd5ad6d839"
       },
       "killed": true
     }
   ],
-  "restoredPassed": 11,
+  "restoredPassed": 19,
   "restoredBundle": {
-    "file": "index-DGiwRaiJ.js",
-    "sha256": "3e15b584beabf43bb8a8f860b5a08b224aa1d793a6f652342f5b9d9d7dc95ef7"
+    "file": "index-9xiJxp0d.js",
+    "sha256": "c2192e0086ba023b77cc7e5da1844f2170f835abcedc1c24c290a784d60f6dbb"
   },
   "restored": true,
   "allKilled": true

@@ -1,0 +1,11 @@
+{
+  "source": "The refusals that a student sees, written once. The page game (src/otp/eav-challenge.ts) and the kit game (python/labkit/game.py) must use exactly these texts; both test suites read this file. {name} is m0 or m1.",
+  "notPair": "challenge expects one dictionary with two messages: {\"m0\": bytes, \"m1\": bytes}.",
+  "notBytes": "{name} must be bytes (a Uint8Array in JavaScript).",
+  "length": "{name} must have 1 to 64 bytes.",
+  "sameLength": "m0 and m1 must have the same length.",
+  "limit1": "This game allows 1 challenge.",
+  "limit2": "This game allows 2 challenges.",
+  "answer": "Return exactly 0 (m0 was encrypted) or 1 (m1 was encrypted).",
+  "closed": "This game is already closed."
+}

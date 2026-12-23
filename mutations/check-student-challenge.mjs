@@ -42,6 +42,19 @@ const owners = {
   "scored with pending challenge": "rejects a result while a challenge is outstanding",
   "world-dependent error message": "both worlds give identical representations and identical exact errors",
   "world-dependent response representation": "both worlds give identical representations and identical exact errors",
+  "empty message accepted": "message rules in the page order, each with its exact text, and every refusal ends the game",
+  "65-byte message accepted": "message rules in the page order, each with its exact text, and every refusal ends the game",
+  "list message accepted as bytes": "message rules in the page order, each with its exact text, and every refusal ends the game",
+  "extra dictionary key accepted": "message rules in the page order, each with its exact text, and every refusal ends the game",
+  "missing m1 key not named as a wrong dictionary": "message rules in the page order, each with its exact text, and every refusal ends the game",
+  "64-byte message refused": "accepts messages of exactly 1 and exactly 64 bytes",
+  "biased key bits in the wrong order": "biased key bits fill each byte from the most significant bit",
+  "fixed key for every game": "every game draws a new key and a new bit from the random source",
+  "answer 2 counted as 1": "only 0 and 1 are answers, and a finished game is closed",
+  "finished game stays open": "only 0 and 1 are answers, and a finished game is closed",
+  "detail names the guess instead of the encrypted message": "the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
+  "record counts the limit instead of the challenges": "the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
+  "transcript shows the message instead of the ciphertext": "the outcome names the encrypted message, and the record keeps the pad, the challenges and the transcript",
 };
 
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
@@ -58,6 +71,19 @@ const mutations = [
   ["scored with pending challenge", [[CHALLENGE, "if (pending !== 0) return fail(", "if (false) return fail("]]],
   ["world-dependent error message", [[CHALLENGE, "failure ??= cause instanceof Error ? cause : new Error('The oracle failed.');", "failure ??= cause instanceof Error ? Object.assign(cause, { message: cause.message + (bit === 1 ? ' ' : '') }) : new Error('The oracle failed.');"]]],
   ["world-dependent response representation", [[CHALLENGE, "const response = (bit === 1 ? c1 : c0).slice();", "const response = (bit === 1 ? (Array.from(c1) as unknown as Uint8Array) : c0.slice());"]]],
+  ["empty message accepted", [[CHALLENGE, "raw.length < 1", "raw.length < 0"]]],
+  ["65-byte message accepted", [[CHALLENGE, "raw.length > MAX_MESSAGE_BYTES", "raw.length > MAX_MESSAGE_BYTES + 1"]]],
+  ["list message accepted as bytes", [[CHALLENGE, "if (!(raw instanceof Uint8Array)) throw new TypeError(REFUSALS.notBytes(name));", "if (!(raw instanceof Uint8Array)) return Uint8Array.from(raw as ArrayLike<number>);"]]],
+  ["extra dictionary key accepted", [[CHALLENGE, "keys.length !== 2 ||", "keys.length < 2 ||"]]],
+  ["missing m1 key not named as a wrong dictionary", [[CHALLENGE, " || !keys.includes('m1')", ""]]],
+  ["64-byte message refused", [[CHALLENGE, "raw.length > MAX_MESSAGE_BYTES", "raw.length >= MAX_MESSAGE_BYTES"]]],
+  ["biased key bits in the wrong order", [[CHALLENGE, "0x80 >> (i & 7)", "1 << (i & 7)"]]],
+  ["fixed key for every game", [[CHALLENGE, "key = fresh(MAX_MESSAGE_BYTES);", "key = new Uint8Array(MAX_MESSAGE_BYTES).fill(0x5a); fresh(MAX_MESSAGE_BYTES);"]]],
+  ["answer 2 counted as 1", [[CHALLENGE, "if (raw !== 0 && raw !== 1) return fail(", "if (raw === 2) return 1;\n    if (raw !== 0 && raw !== 1) return fail("]]],
+  ["finished game stays open", [[CHALLENGE, "      closed = true;\n      key.fill(0);\n      return {", "      key.fill(0);\n      return {"]]],
+  ["detail names the guess instead of the encrypted message", [[CHALLENGE, "the challenger encrypted m${bit}.", "the challenger encrypted m${guess}."]]],
+  ["record counts the limit instead of the challenges", [[CHALLENGE, "record: { pad: mode, challenges: used }", "record: { pad: mode, challenges: limit }"]]],
+  ["transcript shows the message instead of the ciphertext", [[CHALLENGE, "output: hex(response)", "output: hex(bit === 1 ? pair.m1 : pair.m0)"]]],
 ];
 
 const evidence = {

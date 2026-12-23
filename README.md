@@ -114,8 +114,8 @@ for the production browser and accessibility gate, `npm run test:mutations`
 for the existing claim mutations, and `npm run test:student-mutations` for the
 Challenge game/scorer mutations (from a clean committed baseline).
 
-The rollout baseline is 85 unit tests, 5 native Python tests, 8 workflow-control
-tests, 42 production browser tests, 9 existing claim mutations, and 12 Challenge
+The current baseline is 99 unit tests, 24 native Python kit tests, 8 workflow-control
+tests, 43 production browser tests, 9 existing claim mutations, and 25 Challenge
 game/checker mutations. The production build is `tsc --noEmit && vite build`.
 
 ## Related Demos
@@ -138,19 +138,30 @@ messages, receives the encryption of one of them, and guesses which. It runs in
 the shared Crypto Lab student runner, pinned to release `2026.12.10.1` at commit
 `b70969fc88ded0ca8c983a9d1874f720072fbbd8`, against three pads.
 
-- **A perfect pad.** Every program's success is exactly 1/2.
-- **A biased pad.** Each key bit is 1 with probability 1/4. Counting one-bits
-  wins with probability 1 − 6.95 × 10⁻¹⁰.
-- **A reused pad.** Two challenges under one key, which the program wins every
-  time.
+The program `def adversary(oracle) -> int:` calls
+`oracle.challenge({"m0": m0, "m1": m1})` with two messages of the same length
+(1 to 64 bytes) and gets back `m_b XOR key` for a hidden fair bit `b`. It
+returns its guess for `b` and wins the game when the guess is right. A wrong
+message, an extra challenge, an error or a game longer than 4 seconds stops the
+batch and is never counted as a loss.
 
-The game, the exact predictions and the checker's 12 tested mutations are in
+- **A perfect pad.** A uniform key, one challenge. Every program's success is
+  exactly 1/2.
+- **A biased pad.** Each key bit is 1 with probability 1/4, one challenge.
+  Counting the 1 bits of the ciphertext of 16 zero bytes against 16 bytes of
+  0xff wins with probability 1 − 6.95 × 10⁻¹⁰; with one byte, 3807/4096.
+- **A reused pad.** Two challenges under one key. Asking `(x, x)` and then
+  `(x, y)` wins every game; the control, `(x, y)` twice, wins half.
+
+The game, the exact predictions and the checker's 25 tested mutations are in
 [docs/attack-challenge.md](docs/attack-challenge.md).
 
 The panel links a downloadable `python/` kit containing `oracle.py`,
-`run_game.py`, starters, worked solutions, deterministic browser/Python fixtures
-and native tests. The kit mirrors the browser's pad sampling, query limits,
-fatal-error behavior, success metric and Wilson interval.
+`run_game.py`, the page's starter and worked solutions, fixtures that the page
+and the kit both reproduce, and tests. `run_game.py` runs the program in a
+separate Python process that gets only `oracle.challenge`, with the page's
+rules, limits, refusal texts, 4-second time limit, success rate, signed
+advantage and Wilson interval.
 
 ## Primary Sources
 

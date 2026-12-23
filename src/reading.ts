@@ -57,9 +57,9 @@ export const READING_DATA = {
       { paper: "formalization", why: "Section 3.4 explains why a one-use statement does not automatically cover repeated encryption under one key." },
     ],
     challenge: [
-      { paper: "shannon", why: "The ideal fresh-pad exercise measures samples from a game whose exact half-success conclusion follows from the perfect-secrecy theorem, not from the finite run." },
-      { paper: "formalization", why: "The reused-pad exercise deliberately crosses from a one-use game to a two-query game under one key." },
-      { paper: "imperfect", why: "The biased-pad exercise is scoped to independent key bits with probability one quarter; its binomial prediction is derived for that generator only." },
+      { paper: "shannon", why: "The perfect-pad exercise: every program wins exactly half of the games because of the perfect-secrecy theorem, not because of a batch of games." },
+      { paper: "formalization", why: "The reused-pad exercise leaves the one-use setting on purpose: two challenges under one key." },
+      { paper: "imperfect", why: "The biased-pad exercise uses one weak key only: independent key bits that are 1 with probability one quarter. Its predictions are worked out for that key alone." },
     ],
   },
   labels: {

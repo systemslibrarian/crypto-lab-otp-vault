@@ -1007,4 +1007,11 @@ button.btn--ghost:disabled {
   min-width: 0;
 }
 #challenge.student-workspace .student-reference-code code { padding: 0; background-color: transparent; }
+/* The site header is sticky (about 4rem high): a #challenge or #share= link must
+   not hide the Challenge heading under it. */
+#challenge { scroll-margin-top: 5rem; }
+/* Code fonts such as Cascadia Code draw -> <= == as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
 #challenge.student-workspace .action-btn.primary:hover { background-color: var(--student-accent); }

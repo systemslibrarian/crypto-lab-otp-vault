@@ -1,10 +1,14 @@
-"""Public game constructor and deterministic fixture adapter."""
+"""The game of this kit: create_game() makes one fresh game, as the page does for every game.
 
-from labkit.game import EavGame
+run_game.py calls create_game() and keeps the game in its own process. Your
+program only gets an oracle with one method, challenge.
+"""
+
+from labkit.game import EXERCISES, EavGame, GameError
 
 
 def create_game(mode="fresh"):
-    """Create one fresh private eavesdropper game."""
+    """Create a fresh game: a new fair bit and a new key."""
     return EavGame(mode)
 
 
@@ -16,7 +20,7 @@ def expand_entropy(spec):
 
 
 def fixture_outputs(case):
-    """Run one public fixture through the native oracle."""
+    """Run one public fixture through the kit's game: the ciphertexts and whether the guess won."""
     draws = iter([bytes([case["bit_byte"]]), expand_entropy(case["entropy"])])
 
     def scripted(size):
@@ -27,4 +31,7 @@ def fixture_outputs(case):
 
     game = EavGame(case["mode"], scripted)
     outputs = [game.challenge({"m0": bytes.fromhex(q["m0"]), "m1": bytes.fromhex(q["m1"])}) for q in case["queries"]]
-    return outputs, game.finish(case["guess"])
+    return outputs, game.finish(case["guess"]).won
+
+
+__all__ = ["EXERCISES", "EavGame", "GameError", "create_game", "expand_entropy", "fixture_outputs"]

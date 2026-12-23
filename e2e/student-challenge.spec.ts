@@ -48,7 +48,58 @@ test.describe('eavesdropper challenge', () => {
     await loadWorked(page);
     expect(await runBatch(page, 10)).toBe(10);
     await expect(page.locator('#student-trace .student-query')).toHaveCount(2);
+
+    // Control: the worked program without its idea (the first challenge already
+    // differs between the worlds) sees c1 = c2 in both worlds and is at chance.
+    const worked = await page.locator('#student-code').inputValue();
+    const control = worked.replace('c1 = oracle.challenge(same)', 'c1 = oracle.challenge(differ)');
+    expect(control).not.toBe(worked);
+    await page.locator('#student-code').fill(control);
+    const chance = await runBatch(page, 20);
+    expect(chance).toBeGreaterThanOrEqual(3);
+    expect(chance).toBeLessThanOrEqual(17);
     expect(errors).toEqual([]);
+  });
+
+  test('the page decides like the take-home kit: True, other dictionaries, bytearray and async count; other answers stop the game', async ({ page }) => {
+    await boot(page, 'dark');
+    await select(page, 'eav-fresh');
+    const step = async (code: string, state: 'step' | 'error', text?: string): Promise<void> => {
+      await page.locator('#student-code').fill(code);
+      await page.locator('#student-step').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', state, { timeout: 120_000 });
+      if (text) await expect(page.locator('#student-state')).toContainText(text);
+    };
+    await step('def adversary(oracle) -> int:\n    oracle.challenge({"m0": bytes(1), "m1": bytes(1)})\n    return True\n', 'step');
+    await step('import collections\ndef adversary(oracle) -> int:\n    oracle.challenge(collections.OrderedDict(m1=bytearray(2), m0=memoryview(bytes(2))))\n    return 0\n', 'step');
+    await step('async def adversary(oracle) -> int:\n    c = await oracle.challenge({"m0": bytes(1), "m1": bytes(1)})\n    return 1\n', 'step');
+    await step('def adversary(oracle) -> int:\n    oracle.challenge({"m0": [0], "m1": [1]})\n    return 0\n', 'error', 'm0 must be bytes (a Uint8Array in JavaScript).');
+    await step('def adversary(oracle) -> int:\n    oracle.challenge(bytes(1), bytes(1))\n    return 0\n', 'error', 'challenge expects one dictionary with two messages');
+    await step('def adversary(oracle) -> int:\n    oracle.challenge({"m0": bytes(1), "m1": bytes(1)})\n    return 1.0\n', 'error', 'must return the number 0 or 1');
+  });
+
+  test('the game is not inside the Python worker: a program that searches for it finds nothing', async ({ page }) => {
+    await boot(page, 'dark');
+    await select(page, 'eav-fresh');
+    await page.locator('#student-code').fill([
+      'import gc, sys',
+      'def adversary(oracle) -> int:',
+      '    for name in ("_bit", "bit", "_key", "finish"):',
+      '        try:',
+      '            getattr(oracle, name)',
+      '            raise RuntimeError("the oracle has " + name)',
+      '        except AttributeError:',
+      '            pass',
+      '    for value in gc.get_objects():',
+      '        if isinstance(value, dict) and isinstance(value.get("_bit"), int):',
+      '            raise RuntimeError("found a bit")',
+      '    oracle.challenge({"m0": bytes(1), "m1": bytes([1])})',
+      '    return 0',
+      '',
+    ].join('\n'));
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
+    await expect(page.locator('#student-completed')).toHaveText('1');
   });
 
   test('invalid challenges and answers abort the batch', async ({ page }) => {
@@ -61,7 +112,8 @@ test.describe('eavesdropper challenge', () => {
     ]) {
       await page.locator('#student-code').fill(code);
       await page.locator('#student-run').click();
-      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');
+      // The first run also starts Python, which can take longer than 5 s on a busy machine.
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
       await expect(page.locator('#student-completed')).toHaveText('0');
       await expect(page.locator('#student-errors')).toHaveText('1');
       await expect(page.locator('#student-export')).toBeDisabled();
@@ -84,11 +136,11 @@ test.describe('eavesdropper challenge', () => {
       await select(page, 'eav-biased');
       await loadWorked(page);
       await page.locator('#student-step').click();
-      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step');
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
       await scan(page, 'worked biased-pad attack, one committed game');
       await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    oracle.challenge(None)\n    return 0\n');
       await page.locator('#student-run').click();
-      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
       await scan(page, 'oracle error');
     });
   }
@@ -116,6 +168,20 @@ test('Challenge has the standard identity, order, Python default, redirects, and
   );
   expect(await page.locator('#app > section').last().getAttribute('id')).toBe('challenge');
   expect(runtimeRequests).toEqual([]);
+
+  // The shared quick reference names this oracle's call, not encrypt(m) or lr(m0, m1).
+  const reference = page.locator('#student-python-reference');
+  await expect(reference).toContainText('c = oracle.challenge({"m0": m0, "m1": m1})');
+  await expect(reference).not.toContainText('oracle.lr(m0, m1)');
+
+  // The callout lands with the Challenge heading below the sticky site header.
+  await page.locator('.challenge-callout a').click();
+  await expect(page).toHaveURL(/#challenge$/);
+  await expect.poll(async () => {
+    const bar = await page.locator('.cl-topbar').boundingBox();
+    const heading = await page.locator('#challenge .challenge-title-row h2').boundingBox();
+    return bar && heading ? heading.y - (bar.y + bar.height) : -1;
+  }).toBeGreaterThanOrEqual(0);
 
   for (const legacy of ['#attack-challenge', '#student-adversary']) {
     await page.goto(`./${legacy}`);
