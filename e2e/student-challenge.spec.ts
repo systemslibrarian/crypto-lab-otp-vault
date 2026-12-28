@@ -154,7 +154,7 @@ test('Challenge has the standard identity, order, Python default, redirects, and
   await boot(page, 'dark');
   await expect(page.locator('#challenge .challenge-title-row h2')).toHaveText('Challenge');
   await expect(page.locator('#challenge .challenge-kind')).toHaveText('Distinguish');
-  await expect(page.locator('#challenge .challenge-level')).toHaveText('Beginner');
+  await expect(page.locator('#challenge .challenge-level')).toHaveText('Intermediate');
   await expect(page.locator('#challenge')).toHaveAttribute('data-language', 'python');
   await expect(page.locator('input[name="student-language"]')).toHaveCount(0);
   await expect(page.locator('#student-code')).toHaveValue(/def adversary\(oracle\) -> int:/);

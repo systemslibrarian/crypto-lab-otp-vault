@@ -183,7 +183,7 @@ export function mountEavChallenge(parent: HTMLElement): void {
   mountStudentWorkspace(panel, {
     exercises: eavExercises,
     kind: 'Distinguish',
-    level: 'Beginner',
+    level: 'Intermediate',
     goal: 'Write a Python eavesdropper: send two messages, get the encryption of one of them, and decide which one it was.',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
